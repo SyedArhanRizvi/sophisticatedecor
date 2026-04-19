@@ -1,5 +1,6 @@
 import "./globals.css";
 import { PopupProvider } from "./context/PopupContext";
+import Script from "next/script";
 
 export const metadata = {
   title: "Sophisticated Decor | Luxury Sofa Repair & Manufacturing | Interior Design Noida, Gurugram, Delhi",
@@ -43,6 +44,20 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body>
+        {/* Google Analytics Script */}
+        <Script
+          src="https://www.googletagmanager.com/gtag/js?id=G-9633K02KJT"
+          strategy="afterInteractive"
+        />
+        <Script id="google-analytics" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-9633K02KJT');
+          `}
+        </Script>
+
         <PopupProvider>
           {children}
         </PopupProvider>
@@ -50,4 +65,3 @@ export default function RootLayout({ children }) {
     </html>
   );
 }
-
