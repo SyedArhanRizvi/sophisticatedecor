@@ -3,8 +3,8 @@ import { PopupProvider } from "./context/PopupContext";
 import Script from "next/script";
 
 export const metadata = {
-  title: "Sophisticated Decor | Luxury Sofa Repair & Manufacturing | Interior Design Noida, Gurugram, Delhi",
-  description: "Premium luxury furniture craftsmanship and interior design in Delhi-NCR. Expert sofa repair, custom manufacturing, beds, chairs, and 10+ major interior projects. Serving Noida, Gurugram, Greater Noida, and Delhi with amazing furniture solutions.",
+ title: "Interior Services & Custom Furniture in Delhi NCR, Noida, Gurugram - Sophisticated Decor",
+  description: "Trusted interior services, custom modular kitchen, almirah & luxury furniture execution in Delhi NCR. Serving Noida, Gurugram, Greater Noida & Delhi. Get a quote today.",
   keywords: [
     "Luxury Sofa Repair Noida",
     "Custom Sofa Manufacturing Gurugram",
@@ -19,8 +19,8 @@ export const metadata = {
   ],
   authors: [{ name: "Sophisticated Decor" }],
   openGraph: {
-    title: "Sophisticated Decor - Luxury Furniture & Interior Design in Delhi-NCR",
-    description: "Premium luxury furniture craftsmanship, sofa repair, custom manufacturing, and interior design services across Noida, Gurugram, Greater Noida, and Delhi.",
+   title: "Interior Services & Custom Furniture in Delhi NCR, Noida, Gurugram - Sophisticated Decor",
+  description: "Trusted interior services, custom modular kitchen, almirah & luxury furniture execution in Delhi NCR. Serving Noida, Gurugram, Greater Noida & Delhi. Get a quote today.",
     type: "website",
     locale: "en_IN",
     url: "https://sophisticatedecor.com",
@@ -57,6 +57,31 @@ export default function RootLayout({ children }) {
             gtag('config', 'G-9633K02KJT');
           `}
         </Script>
+
+        {/* Meta Pixel Code */}
+        <Script id="meta-pixel" strategy="afterInteractive">
+          {`
+            !function(f,b,e,v,n,t,s)
+            {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+            n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+            if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+            n.queue=[];t=b.createElement(e);t.async=!0;
+            t.src=v;s=b.getElementsByTagName(e)[0];
+            s.parentNode.insertBefore(t,s)}(window, document,'script',
+            'https://connect.facebook.net/en_US/fbevents.js');
+            fbq('init', '1685326479893207');
+            fbq('track', 'PageView');
+          `}
+        </Script>
+        <noscript>
+          <img
+            height="1"
+            width="1"
+            style={{ display: "none" }}
+            src="https://www.facebook.com/tr?id=1685326479893207&ev=PageView&noscript=1"
+            alt=""
+          />
+        </noscript>
 
         <PopupProvider>
           {children}
