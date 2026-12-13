@@ -6,64 +6,56 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
 
+const GOOGLE_SHEETS_URL =
+  "https://script.google.com/macros/s/AKfycbzLS7hIONLeu0FRHPix2yYu-yrhX84sGG_U1wvoNJ2qcojW5VoeHQPDaTmCZ_AOslfy/exec";
+
 function Form() {
   const sectionRef = useRef(null);
   const leftRef = useRef(null);
   const rightRef = useRef(null);
   const formRef = useRef(null);
+
   const [formData, setFormData] = useState({
     name: "",
     phone: "",
     message: "",
   });
+  const [isLoading, setIsLoading] = useState(false);
+  const [showResponse, setShowResponse] = useState(false);
+  const [responseMessage, setResponseMessage] = useState("");
+  const [responseType, setResponseType] = useState("success");
+  const [errors, setErrors] = useState({});
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      // Animate left side
       gsap.fromTo(
         leftRef.current,
-        { x: -50, opacity: 0 },
-        {
-          x: 0,
-          opacity: 1,
-          duration: 1,
-          scrollTrigger: {
-            trigger: leftRef.current,
-            start: "top 80%",
-            toggleActions: "play none none none",
-          },
-        }
-      );
-
-      // Animate right side
-      gsap.fromTo(
-        rightRef.current,
-        { x: 50, opacity: 0 },
-        {
-          x: 0,
-          opacity: 1,
-          duration: 1,
-          scrollTrigger: {
-            trigger: rightRef.current,
-            start: "top 80%",
-            toggleActions: "play none none none",
-          },
-        }
-      );
-
-      // Animate form fields
-      gsap.fromTo(
-        formRef.current?.children || [],
-        { y: 20, opacity: 0 },
+        { y: 24, opacity: 0 },
         {
           y: 0,
           opacity: 1,
-          duration: 0.6,
-          delay: 0.3,
-          stagger: 0.1,
+          duration: 0.75,
+          ease: "power3.out",
           scrollTrigger: {
-            trigger: formRef.current,
-            start: "top 80%",
+            trigger: leftRef.current,
+            start: "top 82%",
+            toggleActions: "play none none none",
+          },
+        }
+      );
+
+      gsap.fromTo(
+        rightRef.current,
+        { y: 24, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.75,
+          delay: 0.1,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: rightRef.current,
+            start: "top 82%",
             toggleActions: "play none none none",
           },
         }
@@ -73,47 +65,35 @@ function Form() {
     return () => ctx.revert();
   }, []);
 
-  const [isLoading, setIsLoading] = useState(false);
-  const [showResponse, setShowResponse] = useState(false);
-  const [responseMessage, setResponseMessage] = useState("");
-  const [responseType, setResponseType] = useState("success"); // 'success' or 'error'
-  const [errors, setErrors] = useState({});
-
-  const GOOGLE_SHEETS_URL = "https://script.google.com/macros/s/AKfycbzLS7hIONLeu0FRHPix2yYu-yrhX84sGG_U1wvoNJ2qcojW5VoeHQPDaTmCZ_AOslfy/exec";
-
-  // Indian phone number validation
   const validateIndianPhone = (phoneNumber) => {
-    // Remove all spaces, dashes, and special characters except + and digits
-    let cleaned = phoneNumber.replace(/[\s\-\(\)]/g, '');
-    
-    // Remove +91 or 91 prefix if present
-    if (cleaned.startsWith('+91')) {
+    let cleaned = phoneNumber.replace(/[\s\-\(\)]/g, "");
+
+    if (cleaned.startsWith("+91")) {
       cleaned = cleaned.substring(3);
-    } else if (cleaned.startsWith('91') && cleaned.length === 12) {
+    } else if (cleaned.startsWith("91") && cleaned.length === 12) {
       cleaned = cleaned.substring(2);
-    } else if (cleaned.startsWith('0') && cleaned.length === 11) {
+    } else if (cleaned.startsWith("0") && cleaned.length === 11) {
       cleaned = cleaned.substring(1);
     }
-    
-    // Check if it's exactly 10 digits
+
     if (cleaned.length !== 10) {
       return { valid: false, message: "Phone number must be 10 digits" };
     }
-    
-    // Check if all are digits
+
     if (!/^\d+$/.test(cleaned)) {
       return { valid: false, message: "Phone number must contain only digits" };
     }
-    
-    // Check if it starts with 6, 7, 8, or 9 (valid Indian mobile number prefixes)
+
     if (!/^[6-9]/.test(cleaned)) {
-      return { valid: false, message: "Phone number must start with 6, 7, 8, or 9" };
+      return {
+        valid: false,
+        message: "Phone number must start with 6, 7, 8, or 9",
+      };
     }
-    
+
     return { valid: true, cleaned };
   };
 
-  // Name validation
   const validateName = (name) => {
     const trimmed = name.trim();
     if (!trimmed) {
@@ -125,27 +105,26 @@ function Form() {
     if (trimmed.length > 50) {
       return { valid: false, message: "Name must be less than 50 characters" };
     }
-    // Check if name contains only letters, spaces, and common name characters
     if (!/^[a-zA-Z\s.'-]+$/.test(trimmed)) {
-      return { valid: false, message: "Name can only contain letters and spaces" };
+      return {
+        valid: false,
+        message: "Name can only contain letters and spaces",
+      };
     }
     return { valid: true, cleaned: trimmed };
   };
 
-  async function sendToGoogleSheet(formData) {
-    const scriptURL = GOOGLE_SHEETS_URL;
-
+  async function sendToGoogleSheet(payload) {
     try {
-      const response = await fetch(scriptURL, {
+      const response = await fetch(GOOGLE_SHEETS_URL, {
         method: "POST",
-        body: JSON.stringify(formData)
+        body: JSON.stringify(payload),
       });
 
       const result = await response.json();
-      console.log('Success:', result);
       return result;
     } catch (error) {
-      console.error('Error:', error);
+      console.error("Error:", error);
       throw error;
     }
   }
@@ -155,7 +134,6 @@ function Form() {
     setShowResponse(false);
     setErrors({});
 
-    // Validate name
     const nameValidation = validateName(formData.name);
     if (!nameValidation.valid) {
       setErrors({ name: nameValidation.message });
@@ -166,7 +144,6 @@ function Form() {
       return;
     }
 
-    // Validate phone
     if (!formData.phone.trim()) {
       setErrors({ phone: "Phone number is required" });
       setResponseMessage("Phone number is required");
@@ -193,34 +170,32 @@ function Form() {
       name: nameValidation.cleaned,
       phone: phoneValidation.cleaned,
       message: formData.message.trim() || "No message",
-      date: now.toLocaleDateString("en-GB"), // dd/mm/yyyy
-      time: now.toLocaleTimeString(), // hh:mm:ss
+      date: now.toLocaleDateString("en-GB"),
+      time: now.toLocaleTimeString(),
     };
 
     try {
       const result = await sendToGoogleSheet(payload);
-
       setIsLoading(false);
 
       if (result.success) {
-        setResponseMessage("Enquiry saved ✅");
+        setResponseMessage("Enquiry saved. We will contact you shortly.");
         setResponseType("success");
         setShowResponse(true);
         setFormData({ name: "", phone: "", message: "" });
         setErrors({});
-        
-        // Hide response after 3 seconds
+
         setTimeout(() => {
           setShowResponse(false);
         }, 3000);
       } else {
-        setResponseMessage("Error saving enquiry ❌");
+        setResponseMessage("Could not save enquiry. Please try again.");
         setResponseType("error");
         setShowResponse(true);
       }
     } catch (err) {
       setIsLoading(false);
-      setResponseMessage("Server error ❌");
+      setResponseMessage("Server error. Please try again.");
       setResponseType("error");
       setShowResponse(true);
     }
@@ -231,7 +206,6 @@ function Form() {
       ...formData,
       [e.target.name]: e.target.value,
     });
-    // Clear error for this field when user starts typing
     if (errors[e.target.name]) {
       setErrors({
         ...errors,
@@ -244,329 +218,313 @@ function Form() {
     <section
       ref={sectionRef}
       id="contact"
-      className="relative py-20 bg-gray-900 overflow-hidden"
+      aria-labelledby="contact-heading"
+      className="py-20 lg:py-28 bg-[#F7F5F0] text-[#18251E] border-t border-[#DDD7CA]"
     >
-      {/* Background blur effect */}
-      <div className="absolute inset-0 bg-gradient-to-br from-gray-800 to-gray-900"></div>
+      <div className="container mx-auto px-4 sm:px-6 lg:px-10">
+        {/* Section Intro */}
+        <div className="max-w-3xl mx-auto text-center mb-12 lg:mb-16 space-y-3">
+          <p className="text-xs sm:text-sm font-medium uppercase tracking-[0.14em] text-[#4B5E52]">
+            Contact &amp; Site Visit 
+          </p>
+          <h2
+            id="contact-heading"
+            className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-[#142019]"
+          >
+            Get in Touch for Interiors &amp; Custom Work
+          </h2>
+          <p className="text-sm sm:text-base text-[#3D4B42] leading-relaxed">
+            Planning a modular kitchen, floor-to-ceiling almirah, vitrified
+            flooring, WPC wall paneling, interior painting, or custom sofa and
+            bed across Noida, Ghaziabad, Gurugram, or Delhi? Reach out for a
+            site check and cost estimate.
+          </p>
+        </div>
 
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="max-w-6xl mx-auto">
-          <div className="bg-white rounded-2xl shadow-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-2">
-            {/* Left Column - Contact Information */}
-            <div
-              ref={leftRef}
-              className="relative bg-mint p-8 lg:p-12 flex flex-col justify-between min-h-[600px]"
-            >
-              {/* Map Background */}
-              <div className="absolute inset-0 opacity-20">
-                <div className="w-full h-full bg-gradient-to-br from-darkGreen/10 to-transparent"></div>
-                {/* Map-like pattern */}
-                <svg
-                  className="absolute inset-0 w-full h-full"
-                  viewBox="0 0 400 400"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path
-                    d="M50 50 L350 50 L350 350 L50 350 Z"
-                    stroke="#2d5016"
-                    strokeWidth="2"
-                    strokeDasharray="5,5"
-                    opacity="0.3"
-                  />
-                  <path
-                    d="M100 100 L300 100 L300 300 L100 300 Z"
-                    stroke="#2d5016"
-                    strokeWidth="2"
-                    strokeDasharray="5,5"
-                    opacity="0.3"
-                  />
-                  <circle cx="200" cy="200" r="30" fill="#2d5016" opacity="0.2" />
-                </svg>
-              </div>
-
-              {/* Content */}
-              <div className="relative z-10">
-                <h2 className="text-4xl md:text-5xl font-bold text-darkBlue mb-4">
-                  Let's get in touch
-                </h2>
-                <p className="text-lg text-gray-700 mb-8">
-                  We're open for any suggestion or just to have a chat.
+        {/* Two-Column Architectural Contact Card */}
+        <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 border border-[#DDD7CA] bg-white rounded-xl overflow-hidden">
+          {/* Left Column - Address, Phone & Email */}
+          <div
+            ref={leftRef}
+            className="lg:col-span-5 bg-[#EAE5DA]/60 p-6 sm:p-8 lg:p-10 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-[#DDD7CA]"
+          >
+            <div className="space-y-7">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#4B5E52] mb-2">
+                  Direct Contact
                 </p>
-
-                {/* Contact Details */}
-                <div className="space-y-6">
-                  {/* Phone */}
-                  <div className="flex items-start gap-4">
-                    <div className="bg-darkGreen/10 p-3 rounded-lg">
-                      <svg
-                        className="w-6 h-6 text-darkGreen"
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                      >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth={2}
-                          d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"
-                        />
-                      </svg>
-                    </div>
-                    <div>
-                      <p className="text-sm text-gray-600 mb-1">Phone</p>
-                      <div className="flex flex-col gap-1">
-                        <a
-                          href="tel:+918791551332"
-                          className="text-darkBlue font-semibold hover:text-darkGreen transition-colors"
-                        >
-                          +91 87915 51332
-                        </a>
-                        <a
-                          href="tel:+919027418414"
-                          className="text-darkBlue font-semibold hover:text-darkGreen transition-colors"
-                        >
-                          +91 90274 18414
-                        </a>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Email */}
-                  <div className="flex items-start gap-4">
-                    <div className="bg-darkGreen/10 p-3 rounded-lg">
-                      <svg
-                        className="w-6 h-6 text-darkGreen"
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                      >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth={2}
-                          d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
-                        />
-                      </svg>
-                    </div>
-                    <div>
-                      <p className="text-sm text-gray-600 mb-1">Email</p>
-                      <a
-                        href="mailto:info@sophisticatedecor.com"
-                        className="text-darkBlue font-semibold hover:text-darkGreen transition-colors"
-                      >
-                        info@sophisticatedecor.com
-                      </a>
-                    </div>
-                  </div>
-
-                  {/* Location */}
-                  <div className="flex items-start gap-4">
-                    <div className="bg-darkGreen/10 p-3 rounded-lg">
-                      <svg
-                        className="w-6 h-6 text-darkGreen"
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                      >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth={2}
-                          d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
-                        />
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth={2}
-                          d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
-                        />
-                      </svg>
-                    </div>
-                    <div>
-                      <p className="text-sm text-gray-600 mb-1">Location</p>
-                      <p className="text-darkBlue font-semibold">
-                        Noida, Gurugram, Greater Noida & Delhi
-                        <br />
-                        <span className="text-gray-700 text-sm font-normal">
-                          Delhi-NCR, India
-                        </span>
-                      </p>
-                    </div>
-                  </div>
-                </div>
+                <p className="text-sm text-[#3D4B42] leading-relaxed">
+                  Speak directly with our team or book a site measurement across
+                  Delhi NCR.
+                </p>
               </div>
 
-              {/* Decorative element */}
-              <div className="relative z-10 mt-8">
-                <div className="flex items-center gap-2 text-darkGreen">
-                  <div className="h-px flex-1 bg-darkGreen/30"></div>
-                  <div className="w-2 h-2 rounded-full bg-darkGreen"></div>
-                  <div className="h-px flex-1 bg-darkGreen/30"></div>
+              <div className="space-y-6 pt-2 border-t border-[#DDD7CA]">
+                {/* Phone */}
+                <div className="flex items-start gap-3.5">
+                  <div className="w-9 h-9 rounded-md bg-white border border-[#D4CEC1] flex items-center justify-center text-[#18251E] shrink-0 mt-0.5">
+                    <svg
+                      className="w-4 h-4"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                      aria-hidden="true"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"
+                      />
+                    </svg>
+                  </div>
+                  <div>
+                    <div className="text-xs font-medium text-[#556159]">
+                      Phone
+                    </div>
+                    <a
+                      href="tel:+919027418414"
+                      title="Call +91 90274 18414 for interior and carpentry enquiries in Delhi NCR"
+                      aria-label="Call +91 90274 18414"
+                      className="text-base font-semibold text-[#142019] hover:text-[#2D4A3A] transition-colors mt-0.5 inline-block"
+                    >
+                      +91 90274 18414
+                    </a>
+                  </div>
+                </div>
+
+                {/* Email */}
+                <div className="flex items-start gap-3.5">
+                  <div className="w-9 h-9 rounded-md bg-white border border-[#D4CEC1] flex items-center justify-center text-[#18251E] shrink-0 mt-0.5">
+                    <svg
+                      className="w-4 h-4"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                      aria-hidden="true"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+                      />
+                    </svg>
+                  </div>
+                  <div>
+                    <div className="text-xs font-medium text-[#556159]">
+                      Email
+                    </div>
+                    <a
+                      href="mailto:sophisticatedecor.site@gmail.com"
+                      title="Email sophisticatedecor.site@gmail.com for quotes and floor plans"
+                      aria-label="Email sophisticatedecor.site@gmail.com"
+                      className="text-sm sm:text-base font-semibold text-[#142019] hover:text-[#2D4A3A] transition-colors mt-0.5 inline-block break-all"
+                    >
+                      sophisticatedecor.site@gmail.com
+                    </a>
+                  </div>
+                </div>
+
+                {/* Address */}
+                <div className="flex items-start gap-3.5">
+                  <div className="w-9 h-9 rounded-md bg-white border border-[#D4CEC1] flex items-center justify-center text-[#18251E] shrink-0 mt-0.5">
+                    <svg
+                      className="w-4 h-4"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                      aria-hidden="true"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+                      />
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+                      />
+                    </svg>
+                  </div>
+                  <div>
+                    <div className="text-xs font-medium text-[#556159]">
+                      Location
+                    </div>
+                    <address className="not-italic text-sm text-[#142019] font-medium leading-relaxed mt-0.5">
+                      Thokar Number 8, near German Lane Road, Shaheen Bagh,
+                      Jamia Nagar, Okhla, New Delhi, Delhi 110025
+                      <span className="block text-xs font-normal text-[#4B5E52] mt-1">
+                        Opposite Sir Syed Mission School
+                      </span>
+                    </address>
+                  </div>
                 </div>
               </div>
             </div>
 
-            {/* Right Column - Contact Form */}
-            <div
-              ref={rightRef}
-              className="bg-darkGreen p-8 lg:p-12 flex flex-col justify-center min-h-[600px]"
+            <div className="pt-6 mt-8 border-t border-[#DDD7CA] text-xs text-[#4B5E52]">
+              Serving Noida, Ghaziabad, Gurugram &amp; Delhi
+            </div>
+          </div>
+
+          {/* Right Column - Enquiry Form */}
+          <div
+            ref={rightRef}
+            className="lg:col-span-7 p-6 sm:p-8 lg:p-10 flex flex-col justify-center bg-white"
+          >
+            {showResponse && (
+              <div
+                role="status"
+                aria-live="polite"
+                className={`mb-5 px-4 py-3 rounded-md text-sm font-medium border ${
+                  responseType === "success"
+                    ? "bg-[#EAF3ED] border-[#5B8A6E] text-[#19422A]"
+                    : "bg-[#FDF0EE] border-[#D97A6C] text-[#7D2216]"
+                }`}
+              >
+                {responseMessage}
+              </div>
+            )}
+
+            <form
+              ref={formRef}
+              onSubmit={handleSubmit}
+              className="space-y-5"
             >
-              {/* Response Popup */}
-              {showResponse && (
-                <div className={`mb-6 p-4 rounded-lg ${
-                  responseType === "success" 
-                    ? "bg-green-50 border-2 border-green-500 text-green-800" 
-                    : "bg-red-50 border-2 border-red-500 text-red-800"
-                }`}>
-                  <p className="font-semibold text-center">{responseMessage}</p>
-                </div>
-              )}
-
-              <form ref={formRef} onSubmit={handleSubmit} className="space-y-6">
-                {/* Name Field */}
-                <div>
-                  <label
-                    htmlFor="name"
-                    className="block text-white text-sm font-semibold mb-2 uppercase tracking-wide"
-                  >
-                    Full Name <span className="text-red-300">*</span>
-                  </label>
-                  <div className="relative">
-                    <div className="absolute left-4 top-1/2 -translate-y-1/2">
-                      <svg
-                        className="w-5 h-5 text-white/70"
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                      >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth={2}
-                          d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
-                        />
-                      </svg>
-                    </div>
-                    <input
-                      type="text"
-                      id="name"
-                      name="name"
-                      value={formData.name}
-                      onChange={handleChange}
-                      required
-                      disabled={isLoading}
-                      placeholder="Enter your full name"
-                      className={`w-full pl-12 pr-4 py-4 bg-darkGreen border-2 rounded-lg text-white placeholder-white/60 focus:outline-none transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed ${
-                        errors.name ? "border-red-400 focus:border-red-400" : "border-white/30 focus:border-white"
-                      }`}
-                    />
-                  </div>
-                  {errors.name && (
-                    <p className="mt-1 text-sm text-red-300">{errors.name}</p>
-                  )}
-                </div>
-
-                {/* Phone Field */}
-                <div>
-                  <label
-                    htmlFor="phone"
-                    className="block text-white text-sm font-semibold mb-2 uppercase tracking-wide"
-                  >
-                    Phone Number <span className="text-red-300">*</span>
-                  </label>
-                  <div className="relative">
-                    <div className="absolute left-4 top-1/2 -translate-y-1/2">
-                      <svg
-                        className="w-5 h-5 text-white/70"
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                      >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth={2}
-                          d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"
-                        />
-                      </svg>
-                    </div>
-                    <input
-                      type="tel"
-                      id="phone"
-                      name="phone"
-                      value={formData.phone}
-                      onChange={handleChange}
-                      required
-                      disabled={isLoading}
-                      placeholder="+91 87915 51332 or 8791551332"
-                      className={`w-full pl-12 pr-4 py-4 bg-darkGreen border-2 rounded-lg text-white placeholder-white/60 focus:outline-none transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed ${
-                        errors.phone ? "border-red-400 focus:border-red-400" : "border-white/30 focus:border-white"
-                      }`}
-                    />
-                  </div>
-                  {errors.phone && (
-                    <p className="mt-1 text-sm text-red-300">{errors.phone}</p>
-                  )}
-                  <p className="mt-1 text-xs text-white/70">Enter 10-digit Indian mobile number (starts with 6-9)</p>
-                </div>
-
-                {/* Message Field */}
-                <div>
-                  <label
-                    htmlFor="message"
-                    className="block text-white text-sm font-semibold mb-2 uppercase tracking-wide"
-                  >
-                    Message
-                  </label>
-                  <textarea
-                    id="message"
-                    name="message"
-                    value={formData.message}
-                    onChange={handleChange}
-                    required
-                    disabled={isLoading}
-                    rows={5}
-                    placeholder="Tell us about your project or inquiry..."
-                    className="w-full px-4 py-4 bg-darkGreen border-2 border-white/30 rounded-lg text-white placeholder-white/60 focus:outline-none focus:border-white transition-colors duration-200 resize-none disabled:opacity-50 disabled:cursor-not-allowed"
-                  />
-                </div>
-
-                {/* Submit Button */}
-                <button
-                  type="submit"
-                  disabled={isLoading}
-                  className="w-full flex items-center justify-center gap-3 bg-darkGreen border-2 border-white text-white px-8 py-4 rounded-lg font-semibold text-lg hover:bg-darkGreen-dark transition-all duration-200 transform hover:scale-105 shadow-lg hover:shadow-xl disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none"
+              <div>
+                <label
+                  htmlFor="name"
+                  className="block text-xs sm:text-sm font-medium text-[#18251E] mb-1.5"
                 >
-                  {isLoading ? (
-                    <>
-                      <svg className="animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                        <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
-                        <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                      </svg>
-                      <span>Submitting...</span>
-                    </>
-                  ) : (
-                    <>
-                      <span>SEND MESSAGE</span>
-                      <svg
-                        className="w-5 h-5"
-                        fill="none"
+                  Full Name <span className="text-[#9E2A1C]">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="name"
+                  name="name"
+                  value={formData.name}
+                  onChange={handleChange}
+                  required
+                  disabled={isLoading}
+                  placeholder="Enter your full name"
+                  title="Enter your full name"
+                  className={`w-full px-4 py-3 text-sm sm:text-base bg-[#F7F5F0] border rounded-md text-[#18251E] placeholder:text-[#7E8881] focus:bg-white focus:outline-none focus:border-[#18251E] transition-colors disabled:opacity-50 ${
+                    errors.name ? "border-[#C94A38]" : "border-[#CFC9BC]"
+                  }`}
+                />
+                {errors.name && (
+                  <p className="mt-1 text-xs text-[#9E2A1C]">{errors.name}</p>
+                )}
+              </div>
+
+              <div>
+                <label
+                  htmlFor="phone"
+                  className="block text-xs sm:text-sm font-medium text-[#18251E] mb-1.5"
+                >
+                  Phone Number <span className="text-[#9E2A1C]">*</span>
+                </label>
+                <input
+                  type="tel"
+                  id="phone"
+                  name="phone"
+                  value={formData.phone}
+                  onChange={handleChange}
+                  required
+                  disabled={isLoading}
+                  placeholder="+91 90274 18414"
+                  title="Enter your 10-digit Indian mobile number"
+                  className={`w-full px-4 py-3 text-sm sm:text-base bg-[#F7F5F0] border rounded-md text-[#18251E] placeholder:text-[#7E8881] focus:bg-white focus:outline-none focus:border-[#18251E] transition-colors disabled:opacity-50 ${
+                    errors.phone ? "border-[#C94A38]" : "border-[#CFC9BC]"
+                  }`}
+                />
+                {errors.phone ? (
+                  <p className="mt-1 text-xs text-[#9E2A1C]">{errors.phone}</p>
+                ) : (
+                  <p className="mt-1 text-xs text-[#5E6A62]">
+                    10-digit Indian mobile number (starts with 6-9)
+                  </p>
+                )}
+              </div>
+
+              <div>
+                <label
+                  htmlFor="message"
+                  className="block text-xs sm:text-sm font-medium text-[#18251E] mb-1.5"
+                >
+                  Project Details <span className="text-[#9E2A1C]">*</span>
+                </label>
+                <textarea
+                  id="message"
+                  name="message"
+                  value={formData.message}
+                  onChange={handleChange}
+                  required
+                  disabled={isLoading}
+                  rows={4}
+                  placeholder="Share your location (Noida, Ghaziabad, Gurugram, or Delhi) and what you need-modular kitchen, almirah, flooring, WPC wall paneling, painting, or custom sofa/bed..."
+                  title="Describe your interior, modular kitchen, or furniture requirements"
+                  className="w-full px-4 py-3 text-sm sm:text-base bg-[#F7F5F0] border border-[#CFC9BC] rounded-md text-[#18251E] placeholder:text-[#7E8881] focus:bg-white focus:outline-none focus:border-[#18251E] transition-colors resize-none disabled:opacity-50"
+                />
+              </div>
+
+              <button
+                type="submit"
+                disabled={isLoading}
+                title="Send your enquiry to our Delhi NCR interior team"
+                aria-label="Send message for interior or furniture enquiry"
+                className="w-full inline-flex items-center justify-center gap-2.5 bg-[#18251E] hover:bg-[#273B30] text-[#F7F5F0] px-6 py-3.5 rounded-md text-sm sm:text-base font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+              >
+                {isLoading ? (
+                  <>
+                    <svg
+                      className="animate-spin h-4 w-4 text-white"
+                      xmlns="http://www.w3.org/2000/svg"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      aria-hidden="true"
+                    >
+                      <circle
+                        className="opacity-25"
+                        cx="12"
+                        cy="12"
+                        r="10"
                         stroke="currentColor"
-                        viewBox="0 0 24 24"
-                      >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth={2}
-                          d="M9 5l7 7-7 7"
-                        />
-                      </svg>
-                    </>
-                  )}
-                </button>
-              </form>
-            </div>
+                        strokeWidth="4"
+                      />
+                      <path
+                        className="opacity-75"
+                        fill="currentColor"
+                        d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+                      />
+                    </svg>
+                    <span>Sending Message...</span>
+                  </>
+                ) : (
+                  <>
+                    <span>Send Message</span>
+                    <svg
+                      className="w-4 h-4"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                      aria-hidden="true"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M9 5l7 7-7 7"
+                      />
+                    </svg>
+                  </>
+                )}
+              </button>
+            </form>
           </div>
         </div>
       </div>

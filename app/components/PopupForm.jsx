@@ -4,10 +4,14 @@ import { useState, useEffect, useRef } from "react";
 import { IoClose } from "react-icons/io5";
 import { usePopup } from "../context/PopupContext";
 
-const GOOGLE_SHEETS_URL = "https://script.google.com/macros/s/AKfycbzLS7hIONLeu0FRHPix2yYu-yrhX84sGG_U1wvoNJ2qcojW5VoeHQPDaTmCZ_AOslfy/exec";
+const GOOGLE_SHEETS_URL =
+  "https://script.google.com/macros/s/AKfycbzLS7hIONLeu0FRHPix2yYu-yrhX84sGG_U1wvoNJ2qcojW5VoeHQPDaTmCZ_AOslfy/exec";
+
+const REOPEN_INTERVAL_MS = 50000; // 50 seconds
 
 const PopupForm = () => {
-  const { isOpen, openPopup, closePopup, hasSubmitted, markAsSubmitted } = usePopup();
+  const { isOpen, openPopup, closePopup, hasSubmitted, markAsSubmitted } =
+    usePopup();
   const [formData, setFormData] = useState({
     name: "",
     phone: "",
@@ -16,42 +20,22 @@ const PopupForm = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [showResponse, setShowResponse] = useState(false);
   const [responseMessage, setResponseMessage] = useState("");
-  const [responseType, setResponseType] = useState("success"); // 'success' or 'error'
+  const [responseType, setResponseType] = useState("success");
   const [errors, setErrors] = useState({});
   const popupTimerRef = useRef(null);
-  const hasShownOnceRef = useRef(false);
 
   useEffect(() => {
-    // Don't show popup if user has already submitted
-    if (hasSubmitted) return;
-
-    // Show popup after 5 seconds on initial load (only once)
-    if (!hasShownOnceRef.current) {
-      const initialTimer = setTimeout(() => {
-        if (!hasSubmitted) {
-          openPopup();
-          hasShownOnceRef.current = true;
-        }
-      }, 5000);
-
-      return () => clearTimeout(initialTimer);
-    }
-  }, [hasSubmitted, openPopup]);
-
-  useEffect(() => {
-    // Clear any existing timer
     if (popupTimerRef.current) {
       clearTimeout(popupTimerRef.current);
       popupTimerRef.current = null;
     }
 
-    // If popup is closed (after being shown at least once) and form hasn't been submitted, show again after 10 seconds
-    if (!isOpen && hasShownOnceRef.current && !hasSubmitted) {
+    if (!isOpen && !hasSubmitted) {
       popupTimerRef.current = setTimeout(() => {
         if (!hasSubmitted) {
           openPopup();
         }
-      }, 10000);
+      }, REOPEN_INTERVAL_MS);
     }
 
     return () => {
@@ -62,39 +46,35 @@ const PopupForm = () => {
     };
   }, [isOpen, hasSubmitted, openPopup]);
 
-  // Indian phone number validation
   const validateIndianPhone = (phoneNumber) => {
-    // Remove all spaces, dashes, and special characters except + and digits
-    let cleaned = phoneNumber.replace(/[\s\-\(\)]/g, '');
-    
-    // Remove +91 or 91 prefix if present
-    if (cleaned.startsWith('+91')) {
+    let cleaned = phoneNumber.replace(/[\s\-\(\)]/g, "");
+
+    if (cleaned.startsWith("+91")) {
       cleaned = cleaned.substring(3);
-    } else if (cleaned.startsWith('91') && cleaned.length === 12) {
+    } else if (cleaned.startsWith("91") && cleaned.length === 12) {
       cleaned = cleaned.substring(2);
-    } else if (cleaned.startsWith('0') && cleaned.length === 11) {
+    } else if (cleaned.startsWith("0") && cleaned.length === 11) {
       cleaned = cleaned.substring(1);
     }
-    
-    // Check if it's exactly 10 digits
+
     if (cleaned.length !== 10) {
       return { valid: false, message: "Phone number must be 10 digits" };
     }
-    
-    // Check if all are digits
+
     if (!/^\d+$/.test(cleaned)) {
       return { valid: false, message: "Phone number must contain only digits" };
     }
-    
-    // Check if it starts with 6, 7, 8, or 9 (valid Indian mobile number prefixes)
+
     if (!/^[6-9]/.test(cleaned)) {
-      return { valid: false, message: "Phone number must start with 6, 7, 8, or 9" };
+      return {
+        valid: false,
+        message: "Phone number must start with 6, 7, 8, or 9",
+      };
     }
-    
+
     return { valid: true, cleaned };
   };
 
-  // Name validation
   const validateName = (name) => {
     const trimmed = name.trim();
     if (!trimmed) {
@@ -106,27 +86,26 @@ const PopupForm = () => {
     if (trimmed.length > 50) {
       return { valid: false, message: "Name must be less than 50 characters" };
     }
-    // Check if name contains only letters, spaces, and common name characters
     if (!/^[a-zA-Z\s.'-]+$/.test(trimmed)) {
-      return { valid: false, message: "Name can only contain letters and spaces" };
+      return {
+        valid: false,
+        message: "Name can only contain letters and spaces",
+      };
     }
     return { valid: true, cleaned: trimmed };
   };
 
-  async function sendToGoogleSheet(formData) {
-    const scriptURL = GOOGLE_SHEETS_URL;
-
+  async function sendToGoogleSheet(payload) {
     try {
-      const response = await fetch(scriptURL, {
+      const response = await fetch(GOOGLE_SHEETS_URL, {
         method: "POST",
-        body: JSON.stringify(formData)
+        body: JSON.stringify(payload),
       });
 
       const result = await response.json();
-      console.log('Success:', result);
       return result;
     } catch (error) {
-      console.error('Error:', error);
+      console.error("Error:", error);
       throw error;
     }
   }
@@ -136,7 +115,6 @@ const PopupForm = () => {
     setShowResponse(false);
     setErrors({});
 
-    // Validate name
     const nameValidation = validateName(formData.name);
     if (!nameValidation.valid) {
       setErrors({ name: nameValidation.message });
@@ -147,7 +125,6 @@ const PopupForm = () => {
       return;
     }
 
-    // Validate phone
     if (!formData.phone.trim()) {
       setErrors({ phone: "Phone number is required" });
       setResponseMessage("Phone number is required");
@@ -174,36 +151,34 @@ const PopupForm = () => {
       name: nameValidation.cleaned,
       phone: phoneValidation.cleaned,
       message: formData.message.trim() || "No message",
-      date: now.toLocaleDateString("en-GB"), // dd/mm/yyyy
-      time: now.toLocaleTimeString(), // hh:mm:ss
+      date: now.toLocaleDateString("en-GB"),
+      time: now.toLocaleTimeString(),
     };
 
     try {
       const result = await sendToGoogleSheet(payload);
-
       setIsLoading(false);
 
       if (result.success) {
-        setResponseMessage("Enquiry saved ✅");
+        setResponseMessage("Enquiry saved. We will call you soon.");
         setResponseType("success");
         setShowResponse(true);
         setFormData({ name: "", phone: "", message: "" });
         setErrors({});
         markAsSubmitted();
-        
-        // Close popup after 2 seconds
+
         setTimeout(() => {
           setShowResponse(false);
           closePopup();
         }, 2000);
       } else {
-        setResponseMessage("Error saving enquiry ❌");
+        setResponseMessage("Could not save enquiry. Please try again.");
         setResponseType("error");
         setShowResponse(true);
       }
     } catch (err) {
       setIsLoading(false);
-      setResponseMessage("Server error ❌");
+      setResponseMessage("Network error. Please try again.");
       setResponseType("error");
       setShowResponse(true);
     }
@@ -214,7 +189,6 @@ const PopupForm = () => {
       ...formData,
       [e.target.name]: e.target.value,
     });
-    // Clear error for this field when user starts typing
     if (errors[e.target.name]) {
       setErrors({
         ...errors,
@@ -226,43 +200,65 @@ const PopupForm = () => {
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-      <div className="relative bg-white rounded-2xl shadow-2xl max-w-md w-full p-6 sm:p-8 animate-in fade-in zoom-in duration-300">
-        {/* Close Button */}
-        <button
-          onClick={closePopup}
-          className="absolute top-4 right-4 text-gray-400 hover:text-gray-600 transition-colors"
-        >
-          <IoClose className="w-6 h-6" />
-        </button>
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="popup-form-title"
+      onClick={closePopup}
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-[#142019]/65 backdrop-blur-[2px]"
+    >
+      <div
+        onClick={(e) => e.stopPropagation()}
+        className="relative bg-[#F7F5F0] text-[#18251E] border border-[#D4CEC1] rounded-xl shadow-2xl w-full max-w-sm sm:max-w-md max-h-[86dvh] sm:max-h-[90dvh] overflow-y-auto p-4 sm:p-7"
+      >
+        {/* Top Bar */}
+        <div className="flex items-start justify-between gap-3 pb-3 mb-4 border-b border-[#DDD7CA]">
+          <div>
+            <h3
+              id="popup-form-title"
+              className="text-xl sm:text-2xl font-semibold tracking-tight text-[#142019] mt-0.5"
+            >
+              Request a Call Back
+            </h3>
+            <p className="text-xs sm:text-sm text-[#4B5E52] mt-0.5">
+              Free site check &amp; cost estimate for kitchens, almirahs, or full interiors.
+            </p>
+          </div>
 
-        {/* Header */}
-        <div className="text-center mb-6">
-          <h3 className="text-2xl sm:text-3xl font-bold text-darkBlue mb-2">
-            Get a Call Back
-          </h3>
-          <p className="text-gray-600 text-sm">
-            Fill in your details and we'll call you shortly
-          </p>
+          <button
+            type="button"
+            onClick={closePopup}
+            title="Close enquiry popup"
+            aria-label="Close enquiry popup"
+            className="p-1.5 rounded-md text-[#4B5E52] hover:text-[#142019] hover:bg-[#EAE5DA] transition-colors shrink-0 cursor-pointer"
+          >
+            <IoClose className="w-5 h-5" />
+          </button>
         </div>
 
-        {/* Response Popup */}
+        {/* Status Banner */}
         {showResponse && (
-          <div className={`mb-4 p-4 rounded-lg ${
-            responseType === "success" 
-              ? "bg-green-50 border-2 border-green-500 text-green-800" 
-              : "bg-red-50 border-2 border-red-500 text-red-800"
-          }`}>
-            <p className="font-semibold text-center">{responseMessage}</p>
+          <div
+            role="status"
+            aria-live="polite"
+            className={`mb-3.5 px-3.5 py-2.5 rounded-md text-xs sm:text-sm font-medium border ${
+              responseType === "success"
+                ? "bg-[#EAF3ED] border-[#5B8A6E] text-[#19422A]"
+                : "bg-[#FDF0EE] border-[#D97A6C] text-[#7D2216]"
+            }`}
+          >
+            {responseMessage}
           </div>
         )}
 
-        {/* Form */}
-        <form onSubmit={handleSubmit} className="space-y-4">
-          {/* Name Field */}
+        {/* Compact Form */}
+        <form onSubmit={handleSubmit} className="space-y-3 sm:space-y-4">
           <div>
-            <label htmlFor="popup-name" className="block text-sm font-semibold text-gray-700 mb-2">
-              Your Name <span className="text-red-500">*</span>
+            <label
+              htmlFor="popup-name"
+              className="block text-xs sm:text-sm font-medium text-[#18251E] mb-1"
+            >
+              Your Name <span className="text-[#9E2A1C]">*</span>
             </label>
             <input
               type="text"
@@ -273,19 +269,21 @@ const PopupForm = () => {
               required
               disabled={isLoading}
               placeholder="Enter your full name"
-              className={`w-full px-4 py-3 border-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-darkGreen focus:border-transparent transition-all disabled:opacity-50 disabled:cursor-not-allowed ${
-                errors.name ? "border-red-500 focus:ring-red-500" : "border-gray-300"
+              className={`w-full px-3.5 py-2 sm:py-2.5 text-sm bg-white border rounded-md text-[#18251E] placeholder:text-[#8A928C] focus:outline-none focus:border-[#18251E] transition-colors disabled:opacity-50 ${
+                errors.name ? "border-[#C94A38]" : "border-[#CFC9BC]"
               }`}
             />
             {errors.name && (
-              <p className="mt-1 text-sm text-red-600">{errors.name}</p>
+              <p className="mt-1 text-xs text-[#9E2A1C]">{errors.name}</p>
             )}
           </div>
 
-          {/* Phone Field */}
           <div>
-            <label htmlFor="popup-phone" className="block text-sm font-semibold text-gray-700 mb-2">
-              Phone Number <span className="text-red-500">*</span>
+            <label
+              htmlFor="popup-phone"
+              className="block text-xs sm:text-sm font-medium text-[#18251E] mb-1"
+            >
+              Phone Number <span className="text-[#9E2A1C]">*</span>
             </label>
             <input
               type="tel"
@@ -295,47 +293,69 @@ const PopupForm = () => {
               onChange={handleChange}
               required
               disabled={isLoading}
-              placeholder="+91 87915 51332 or 8791551332"
-              className={`w-full px-4 py-3 border-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-darkGreen focus:border-transparent transition-all disabled:opacity-50 disabled:cursor-not-allowed ${
-                errors.phone ? "border-red-500 focus:ring-red-500" : "border-gray-300"
+              placeholder="+91 87915 51332"
+              className={`w-full px-3.5 py-2 sm:py-2.5 text-sm bg-white border rounded-md text-[#18251E] placeholder:text-[#8A928C] focus:outline-none focus:border-[#18251E] transition-colors disabled:opacity-50 ${
+                errors.phone ? "border-[#C94A38]" : "border-[#CFC9BC]"
               }`}
             />
-            {errors.phone && (
-              <p className="mt-1 text-sm text-red-600">{errors.phone}</p>
+            {errors.phone ? (
+              <p className="mt-1 text-xs text-[#9E2A1C]">{errors.phone}</p>
+            ) : (
+              <p className="mt-1 text-[11px] text-[#5E6A62]">
+                10-digit Indian mobile number (starts with 6-9)
+              </p>
             )}
-            <p className="mt-1 text-xs text-gray-500">Enter 10-digit Indian mobile number (starts with 6-9)</p>
           </div>
 
-          {/* Message Field */}
           <div>
-            <label htmlFor="popup-message" className="block text-sm font-semibold text-gray-700 mb-2">
-              Message (Optional)
+            <label
+              htmlFor="popup-message"
+              className="block text-xs sm:text-sm font-medium text-[#18251E] mb-1"
+            >
+              Work Needed (Optional)
             </label>
             <textarea
               id="popup-message"
               name="message"
               value={formData.message}
               onChange={handleChange}
-              rows={3}
+              rows={2}
               disabled={isLoading}
-              placeholder="Tell us about your requirement..."
-              className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-darkGreen focus:border-transparent transition-all resize-none disabled:opacity-50 disabled:cursor-not-allowed"
+              placeholder="Modular kitchen, sliding almirah, WPC paneling, flooring, paint, or sofa/bed..."
+              className="w-full px-3.5 py-2 sm:py-2.5 text-sm bg-white border border-[#CFC9BC] rounded-md text-[#18251E] placeholder:text-[#8A928C] focus:outline-none focus:border-[#18251E] transition-colors resize-none sm:rows-3 disabled:opacity-50"
             />
           </div>
 
-          {/* Submit Button */}
           <button
             type="submit"
             disabled={isLoading}
-            className="w-full bg-gradient-to-r from-darkGreen to-darkGreen-dark text-white px-6 py-4 rounded-lg font-semibold text-lg hover:shadow-xl transition-all duration-200 transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none flex items-center justify-center gap-2"
+            title="Submit your details to request a call back in Delhi NCR"
+            className="w-full bg-[#18251E] hover:bg-[#273B30] text-[#F7F5F0] px-5 py-2.5 sm:py-3 rounded-md text-sm sm:text-base font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 cursor-pointer"
           >
             {isLoading ? (
               <>
-                <svg className="animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                  <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
-                  <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                <svg
+                  className="animate-spin h-4 w-4 text-white"
+                  xmlns="http://www.w3.org/2000/svg"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <circle
+                    className="opacity-25"
+                    cx="12"
+                    cy="12"
+                    r="10"
+                    stroke="currentColor"
+                    strokeWidth="4"
+                  />
+                  <path
+                    className="opacity-75"
+                    fill="currentColor"
+                    d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+                  />
                 </svg>
-                <span>Submitting...</span>
+                <span>Sending...</span>
               </>
             ) : (
               "Get a Call Back"

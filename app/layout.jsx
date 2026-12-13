@@ -2,36 +2,76 @@ import "./globals.css";
 import { PopupProvider } from "./context/PopupContext";
 import Script from "next/script";
 
+export const viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#18251E",
+};
+
 export const metadata = {
- title: "Interior Services & Custom Furniture in Delhi NCR, Noida, Gurugram - Sophisticated Decor",
-  description: "Trusted interior services, custom modular kitchen, almirah & luxury furniture execution in Delhi NCR. Serving Noida, Gurugram, Greater Noida & Delhi. Get a quote today.",
+  metadataBase: new URL("https://sophisticatedecor.com"),
+  title: {
+    default:
+      "Turnkey Home Interiors, Modular Kitchens & Woodwork in Delhi NCR | Sophisticated Decor",
+    template: "%s | Sophisticated Decor",
+  },
+  description:
+    "Custom modular kitchens, floor-to-ceiling almirahs, GVT/PGVT vitrified flooring, WPC wall paneling, wall painting, and bespoke sofas & beds across Noida, Ghaziabad, Gurugram, and Delhi.",
   keywords: [
-    "Luxury Sofa Repair Noida",
-    "Custom Sofa Manufacturing Gurugram",
-    "Interior Design Delhi",
-    "Furniture Upholstery Greater Noida",
-    "Premium Sofa Repair",
-    "Luxury Furniture Noida",
-    "Bed Manufacturing Gurugram",
-    "Chair Design Delhi",
-    "Interior Design Projects",
+    "turnkey home interiors Delhi NCR",
+    "modular kitchen manufacturer Noida Ghaziabad Gurugram Delhi",
+    "BWP marine ply modular kitchen Delhi NCR",
+    "floor to ceiling almirah sliding wardrobe Delhi NCR",
+    "vitrified floor tiles installation epoxy grout NCR",
+    "WPC fluted wall paneling TV unit Delhi NCR",
+    "interior wall painting putty texture Noida Gurugram",
+    "custom L shape sofa hydraulic storage bed Delhi NCR",
+    "sofa repair and re-upholstery Noida Gurugram Delhi",
+    "interior and carpentry contractor Delhi NCR",
     "Sophisticated Decor",
   ],
-  authors: [{ name: "Sophisticated Decor" }],
+  authors: [{ name: "Sophisticated Decor", url: "https://sophisticatedecor.com" }],
+  creator: "Sophisticated Decor",
+  publisher: "Sophisticated Decor",
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
-   title: "Interior Services & Custom Furniture in Delhi NCR, Noida, Gurugram - Sophisticated Decor",
-  description: "Trusted interior services, custom modular kitchen, almirah & luxury furniture execution in Delhi NCR. Serving Noida, Gurugram, Greater Noida & Delhi. Get a quote today.",
+    title:
+      "Turnkey Home Interiors, Modular Kitchens & Woodwork in Delhi NCR | Sophisticated Decor",
+    description:
+      "Custom modular kitchens, floor-to-ceiling almirahs, vitrified flooring, WPC wall paneling, wall painting, and custom sofas & beds across Noida, Ghaziabad, Gurugram, and Delhi.",
     type: "website",
     locale: "en_IN",
     url: "https://sophisticatedecor.com",
+    siteName: "Sophisticated Decor",
+    images: [
+      {
+        url: "/kitchen1.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Turnkey home interiors, modular kitchen, and custom woodwork in Delhi NCR by Sophisticated Decor",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title:
+      "Turnkey Home Interiors & Modular Kitchens in Delhi NCR | Sophisticated Decor",
+    description:
+      "Modular kitchens, sliding almirahs, vitrified tiling, WPC wall panels, painting, and custom sofas & beds across Noida, Ghaziabad, Gurugram & Delhi.",
+    images: ["/kitchen1.jpg"],
   },
   robots: {
     index: true,
     follow: true,
-  },
-  viewport: {
-    width: "device-width",
-    initialScale: 1,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
   },
   icons: {
     icon: "/favicon.ico",

@@ -10,39 +10,106 @@ gsap.registerPlugin(ScrollTrigger);
 
 const services = [
   {
-    title: "Sofa Repair & Re-Upholstery",
+    id: "01",
+    category: "Modular Kitchens",
+    title: "Tailor-Made Modular Kitchens Optimised for Indian Cooking",
+    hook: "Never let your kitchen bulge around a sink and avoid bowing after just two monsoon rains.",
     description:
-      "Expert sofa repair and re-upholstery services across Noida, Gurugram, Greater Noida, and Delhi. We restore your beloved sofas to their original glory using premium luxury fabrics and materials. Our skilled artisans ensure perfect fit and finish, giving your furniture a new lease on life. From minor repairs to complete re-upholstery, we handle all types of sofas with precision and care.",
-    image: "/sofa3.jpg",
-    reverse: true, // Odd position (1st) - image right, text left
+      "We manufacture fully finished modular kitchens in Noida, Ghaziabad, Gurugram, and Delhi. Every component-including overhead cupboards and chimney ducting-is precisely cut to the millimeter to ensure easy, quick, and hygienic daily cooking. Our kitchens use 100% BWP marine-grade wood, strong dual-action soft-close cupboards, and non-staining quartz worktops.",
+    specs: ["100% BWP Marine Grade", "Dual-Action Soft Close", "Non-Staining Quartz"],
+    image: "/kitchen1.jpg",
+    imageAlt:
+      "Custom 100% BWP marine wood modular kitchen with soft-close cupboards and quartz worktop in Delhi NCR",
+    imageTitle:
+      "Tailor-made modular kitchen installation in Noida, Ghaziabad, Gurugram, and Delhi",
+    linkTitle:
+      "Request a cost quote for tailor-made modular kitchens in Delhi NCR",
+    reverse: true,
   },
   {
-    title: "New Sofa Manufacturing",
+    id: "02",
+    category: "Almirahs & Wardrobes",
+    title: "From Floor to Ceiling Almirahs with Optional Sliding Doors",
+    hook: "Don't waste valuable space above regular wardrobes allowing dust to accumulate.",
     description:
-      "Custom luxury sofa manufacturing tailored to your preferences. From design consultation to final delivery, we create bespoke sofas that match your style and space requirements. Serving Noida, Gurugram, Greater Noida, and Delhi with premium craftsmanship and amazing furniture designs. Choose from various styles, fabrics, and sizes to create your perfect sofa.",
-    image: "/sofa1.jpg",
-    reverse: false, // Even position (2nd) - image left, text right
+      "Our tailor-made almirahs extend from floor to ceiling, providing organized storage for bedding, clothes, and valuables inside bedrooms. We install both easy-to-slide doors for compact apartments and traditional hinged door designs in matte laminates and frosted glass, paired with soft-close drawers. Internal loft spaces, sensor-activated light fittings, and warp-resistant plywood come built in.",
+    specs: ["Floor-to-Ceiling Fit", "Sliding & Hinged Options", "Warp-Resistant Plywood"],
+    image: "/almirah1.jpg",
+    imageAlt:
+      "Floor-to-ceiling custom almirah wardrobe with sliding doors, matte laminate, and internal loft storage in Delhi NCR",
+    imageTitle:
+      "Floor-to-ceiling sliding almirah and wardrobe work in Delhi NCR",
+    linkTitle:
+      "Get pricing and designs for floor-to-ceiling almirahs in Delhi NCR",
+    reverse: false,
   },
   {
-    title: "Chair Manufacturing",
+    id: "03",
+    category: "Flooring & Vitrified Tiles",
+    title: "Perfectly Fitted Vitrified Tiled Floors and Walls",
+    hook: "Even quality tiles can become misshapen and develop black grout if the floor isn't properly levelled first.",
     description:
-      "Premium chair manufacturing services for your home and office. We create elegant and comfortable chairs from scratch, customized to your specifications. Whether you need dining chairs, office chairs, or accent chairs, our experienced team delivers quality workmanship. Available across Noida, Gurugram, Greater Noida, and Delhi with on-time delivery guarantee.",
-    image: "/chair6.jpg",
-    reverse: true, // Odd position (3rd) - image right, text left
+      "Delhi NCR homeowners get precision installation of large-format GVT and PGVT vitrified floor tiles along with non-slip tiles for bathrooms and balconies. Using laser level devices and tile spacers, we fit every tile flat to avoid hollow sounds and uneven edges. Non-staining epoxy grout prevents black grout lines, ensuring long-term, easy-to-clean tiled floors.",
+    specs: ["GVT & PGVT Slabs", "Laser-Level Alignment", "Non-Staining Epoxy Grout"],
+    image: "/flooring1.jpg",
+    imageAlt:
+      "Laser-leveled large-format GVT vitrified floor tiles fitted with non-staining epoxy grout in Delhi NCR",
+    imageTitle:
+      "Vitrified floor tile and anti-skid bathroom tile installation in NCR",
+    linkTitle:
+      "Enquire about vitrified flooring and tile installation in Delhi NCR",
+    reverse: true,
   },
   {
-    title: "Bed Manufacturing",
+    id: "04",
+    category: "Wall Panels & TV Walls",
+    title: "Long-Lasting WPC & Fluted Wall Panel Solutions - No More Repainting",
+    hook: "Avoid the need to repeatedly repaint to cover damp spots and bare walls.",
     description:
-      "Custom luxury bed manufacturing services for your bedroom. We design and build premium beds that combine comfort, style, and functionality. From modern platform beds to classic wooden beds, our experienced team creates quality furniture that matches your interior design. Available across Noida, Gurugram, Greater Noida, and Delhi with exceptional craftsmanship.",
-    image: "/bed5.jpg",
-    reverse: false, // Even position (4th) - image left, text right
+      "Add architectural feature walls for living room TV backgrounds, master bedrooms, and dining rooms. Our range includes termite-resistant moulded WPC louvers, charcoal fluted wall panels, and custom veneer wall cladding with embedded electrical cabling and warm 3000K profile lights. These wall systems protect internal walls from humidity and fine plaster cracks common across Delhi NCR.",
+    specs: ["Termite-Proof WPC", "Charcoal Fluted Panels", "3000K Profile Lights"],
+    image: "/panel1.jpg",
+    imageAlt:
+      "Living room TV wall featuring charcoal fluted panels, WPC louvers, and warm 3000K profile lighting in Delhi NCR",
+    imageTitle:
+      "WPC fluted wall paneling and custom TV wall installation in NCR",
+    linkTitle:
+      "Explore WPC fluted wall panels and TV wall designs in Delhi NCR",
+    reverse: false,
   },
   {
-    title: "Interior Design Projects",
+    id: "05",
+    category: "Sofas & Beds",
+    title: "Made-to-Measure Sofas and Hydraulic Storage Beds",
+    hook: "Very few mass-produced items perfectly match the dimensions of your home-and most do not last a decade in busy family homes.",
     description:
-      "Complete interior design solutions for residential and commercial spaces. With 10+ major interior projects completed, we transform spaces with luxury furniture, custom designs, and comprehensive solutions. From living rooms to kitchens, bedrooms to offices, we provide end-to-end interior design services. Trusted across Noida, Gurugram, Greater Noida, and Delhi for exceptional interior design services.",
-    image: "/living1.jpg",
-    reverse: true, // Odd position (5th) - image right, text left
+      "We build made-to-measure L-shaped sofas, loungers, and king-sized beds with smooth hydraulic storage on solid, aged timber frames filled with non-deflating 40-density foam. Alongside new manufacturing, we also refurbish old sofas back to like-new condition. Choose from water-repellent upholstery fabrics, easy-lift under-bed storage boxes, and plush cushioned headboards.",
+    specs: ["Aged Solid Timber", "40-Density Foam", "Hydraulic Bed Storage"],
+    image: "/sofa4.jpg",
+    imageAlt:
+      "Made-to-measure L-shaped sofa and hydraulic storage bed built on solid timber with 40-density foam in Delhi NCR",
+    imageTitle:
+      "Custom sofa manufacturing, sofa restoration, and hydraulic beds in NCR",
+    linkTitle:
+      "Get a quote for custom sofas, sofa refurbishment, or hydraulic beds in NCR",
+    reverse: true,
+  },
+  {
+    id: "06",
+    category: "Wall Painting & Textures",
+    title: "Interior Wall Painting, Putty Leveling & Designer Textures",
+    hook: "Even expensive paint peels and bubbles within one monsoon if wall dampness and putty prep are rushed.",
+    description:
+      "We deliver dust-free interior painting and textured feature walls across Noida, Ghaziabad, Gurugram, and Delhi. From damp-seal primers and two-coat acrylic wall putty leveling to washable luxury emulsions, royal matte finishes, and hand-troweled limewash or stucco textures, our painters mask your furniture and floors completely-leaving crisp edges and stain-resistant walls that wipe clean easily.",
+    specs: ["Damp-Seal Primer", "2-Coat Putty Leveling", "Washable & Texture Finishes"],
+    image: "/paint1.jpg",
+    imageAlt:
+      "Smooth washable interior wall paint and subtle designer texture finish in a Delhi NCR living room",
+    imageTitle:
+      "Interior wall painting, putty leveling, and texture wall finishes in Delhi NCR",
+    linkTitle:
+      "Request an interior wall painting and texture estimate in Delhi NCR",
+    reverse: false,
   },
 ];
 
@@ -54,40 +121,39 @@ const Services = () => {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      // Animate title
       gsap.fromTo(
         titleRef.current,
-        { y: 50, opacity: 0 },
+        { y: 28, opacity: 0 },
         {
           y: 0,
           opacity: 1,
-          duration: 1,
+          duration: 0.75,
+          ease: "power3.out",
           scrollTrigger: {
             trigger: titleRef.current,
-            start: "top 80%",
+            start: "top 82%",
             toggleActions: "play none none none",
           },
         }
       );
 
-      // Animate each service
-      serviceRefs.current.forEach((service, index) => {
+      serviceRefs.current.forEach((service) => {
         if (!service) return;
 
         const image = service.querySelector(".service-image");
         const content = service.querySelector(".service-content");
-        const isReverse = services[index]?.reverse;
 
         gsap.fromTo(
           image,
-          { x: isReverse ? 100 : -100, opacity: 0 },
+          { y: 26, opacity: 0 },
           {
-            x: 0,
+            y: 0,
             opacity: 1,
-            duration: 1,
+            duration: 0.75,
+            ease: "power3.out",
             scrollTrigger: {
               trigger: service,
-              start: "top 75%",
+              start: "top 78%",
               toggleActions: "play none none none",
             },
           }
@@ -95,15 +161,16 @@ const Services = () => {
 
         gsap.fromTo(
           content,
-          { y: 50, opacity: 0 },
+          { y: 24, opacity: 0 },
           {
             y: 0,
             opacity: 1,
-            duration: 1,
-            delay: 0.2,
+            duration: 0.75,
+            delay: 0.12,
+            ease: "power3.out",
             scrollTrigger: {
               trigger: service,
-              start: "top 75%",
+              start: "top 78%",
               toggleActions: "play none none none",
             },
           }
@@ -115,52 +182,134 @@ const Services = () => {
   }, []);
 
   return (
-    <section ref={sectionRef} id="services" className="py-20 bg-mint overflow-x-hidden">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div ref={titleRef} className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold text-darkBlue mb-4">
-            Our Services
+    <section
+      ref={sectionRef}
+      id="services"
+      aria-labelledby="services-heading"
+      className="py-20 lg:py-28 bg-[#F7F5F0] text-[#18251E] border-t border-[#DDD7CA] overflow-x-hidden"
+    >
+      <div className="container mx-auto px-4 sm:px-6 lg:px-10">
+        {/* Centered Section Intro Header */}
+        <div
+          ref={titleRef}
+          className="max-w-3xl mx-auto text-center mb-16 lg:mb-24 space-y-4"
+        >
+          <p className="text-xs sm:text-sm font-medium uppercase tracking-[0.14em] text-[#4B5E52]">
+            Core Capabilities
+          </p>
+          <h2
+            id="services-heading"
+            className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-[#142019] leading-[1.12]"
+          >
+            Home Interior &amp; Modular Woodwork Services in Delhi NCR
           </h2>
-          <p className="text-xl text-gray-700 max-w-2xl mx-auto">
-            Premium furniture solutions and interior design services across Delhi-NCR
+          <p className="text-base sm:text-lg font-medium text-[#18251E]">
+            Six specialized trades under one roof-built to handle NCR weather,
+            hard water, and daily family life.
+          </p>
+          <p className="text-base text-[#3D4B42] leading-relaxed">
+            From factory-finished modular kitchens and floor-to-ceiling
+            almirahs to laser-leveled vitrified flooring, WPC wall paneling,
+            made-to-measure sofas and beds, and washable wall paints, we execute
+            complete interior woodwork and finishes across Noida, Ghaziabad,
+            Gurugram, and Delhi.
           </p>
         </div>
 
-        <div className="space-y-24">
+        {/* Service Rows */}
+        <div className="space-y-20 lg:space-y-28">
           {services.map((service, index) => (
-            <div
-              key={index}
+            <article
+              key={service.id}
               ref={(el) => (serviceRefs.current[index] = el)}
               className={`flex flex-col ${
                 service.reverse ? "lg:flex-row-reverse" : "lg:flex-row"
-              } items-center gap-8 lg:gap-12`}
+              } items-center gap-8 lg:gap-14 pt-10 border-t border-[#DDD7CA]`}
             >
-              {/* Image */}
-              <div className="service-image w-full lg:w-1/2 relative h-96 rounded-lg overflow-hidden shadow-xl">
-                <Image
-                  src={service.image}
-                  alt={service.title}
-                  fill
-                  className="object-cover"
-                />
+              {/* Image Frame */}
+              <div className="service-image w-full lg:w-1/2">
+                <figure className="border border-[#DDD7CA] bg-white rounded-lg overflow-hidden">
+                  <div className="relative h-72 sm:h-96 w-full">
+                    <Image
+                      src={service.image}
+                      alt={service.imageAlt}
+                      title={service.imageTitle}
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 50vw"
+                      className="object-cover"
+                    />
+                  </div>
+                  <figcaption className="px-4 py-2.5 text-xs text-[#4B5E52] border-t border-[#ECE7DC] flex items-center justify-between">
+                    <span>
+                      {service.id} / {service.category}
+                    </span>
+                    <span>Noida &bull; Ghaziabad &bull; Gurugram &bull; Delhi</span>
+                  </figcaption>
+                </figure>
               </div>
 
-              {/* Content */}
-              <div className="service-content w-full lg:w-1/2">
-                <h3 className="text-3xl font-bold text-darkBlue mb-4">
+              {/* Text & Specs */}
+              <div className="service-content w-full lg:w-1/2 space-y-5">
+                <div className="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.12em] text-[#4B5E52]">
+                  <span>{service.id}</span>
+                  <span>&mdash;</span>
+                  <span>{service.category}</span>
+                </div>
+
+                <h3 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[#142019] leading-snug">
                   {service.title}
                 </h3>
-                <p className="text-lg text-gray-700 mb-6 leading-relaxed">
+
+                <p className="text-base sm:text-lg font-medium text-[#18251E] border-l-2 border-[#18251E] pl-4">
+                  {service.hook}
+                </p>
+
+                <p className="text-base text-[#3D4B42] leading-relaxed">
                   {service.description}
                 </p>
-                <button 
-                  onClick={openPopup}
-                  className="bg-darkGreen text-white px-6 py-3 rounded-lg hover:bg-darkGreen-dark transition-colors duration-200 font-semibold"
-                >
-                  View Details
-                </button>
+
+                {/* Technical Spec Badges */}
+                <div className="flex flex-wrap gap-2 pt-1">
+                  {service.specs.map((spec) => (
+                    <span
+                      key={spec}
+                      className="px-3 py-1 text-xs font-medium bg-white border border-[#D4CEC1] text-[#2B3A31] rounded"
+                    >
+                      {spec}
+                    </span>
+                  ))}
+                </div>
+
+                <div className="pt-2">
+                  <a
+                    href="#contact"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      openPopup();
+                    }}
+                    title={service.linkTitle}
+                    aria-label={service.linkTitle}
+                    className="inline-flex items-center gap-2.5 bg-[#18251E] hover:bg-[#273B30] text-[#F7F5F0] px-6 py-3 rounded-md text-sm sm:text-base font-medium transition-colors"
+                  >
+                    <span>Get Cost Estimate</span>
+                    <svg
+                      className="w-4 h-4"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                      aria-hidden="true"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M9 5l7 7-7 7"
+                      />
+                    </svg>
+                  </a>
+                </div>
               </div>
-            </div>
+            </article>
           ))}
         </div>
       </div>
@@ -169,4 +318,3 @@ const Services = () => {
 };
 
 export default Services;
-

@@ -1,24 +1,52 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700;800&family=Cormorant+Garamond:wght@300;400;500;600;700&family=Raleway:wght@200;300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700;800&family=Montserrat:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --font-heading: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
     overflow-x: hidden;
-    font-family: 'Inter', sans-serif;
-  }
-  
-  body {
-    @apply bg-white text-gray-900;
-    overflow-x: hidden;
-    font-family: 'Inter', sans-serif;
+    font-family: var(--font-body);
   }
 
-  h1, h2, h3, h4, h5, h6 {
-    font-family: 'Playfair Display', serif;
+  body {
+    background-color: #F7F5F0;
+    color: #18251E;
+    overflow-x: hidden;
+    font-family: var(--font-body);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  p {
+    font-family: var(--font-body);
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font-family: inherit;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-heading);
+    color: #142019;
+    letter-spacing: -0.015em;
+    line-height: 1.12;
   }
 }
 
@@ -26,31 +54,37 @@
   .text-balance {
     text-wrap: balance;
   }
+
+  .font-heading {
+    font-family: var(--font-heading);
+  }
+
+  .font-body {
+    font-family: var(--font-body);
+  }
 }
 
 /* Custom Webkit Scrollbar */
 ::-webkit-scrollbar {
-  width: 12px;
+  width: 10px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #f1f1f1;
-  border-radius: 10px;
+  background: #ECE7DC;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #2d5016 0%, #4a7c2a 100%);
-  border-radius: 10px;
-  border: 2px solid #f1f1f1;
+  background: #18251E;
+  border-radius: 9999px;
+  border: 2px solid #ECE7DC;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(180deg, #1f350f 0%, #3a6a1f 100%);
+  background: #2B3E33;
 }
 
 /* Firefox Scrollbar */
 * {
   scrollbar-width: thin;
-  scrollbar-color: #2d5016 #f1f1f1;
+  scrollbar-color: #18251E #ECE7DC;
 }
-

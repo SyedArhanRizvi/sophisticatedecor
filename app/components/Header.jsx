@@ -3,7 +3,6 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import Logo from "./Logo";
-import gsap from "gsap";
 
 const Header = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -29,13 +28,32 @@ const Header = () => {
   }, [isMobileMenuOpen]);
 
   const navLinks = [
-    { name: "Home", href: "#home" },
-    { name: "Services", href: "#services" },
-    { name: "Expertise", href: "#expertise" },
-    { name: "Gallery", href: "#gallery" },
-    { name: "Testimonials", href: "#testimonials" },
-    { name: "About", href: "#about" },
-    { name: "Contact", href: "#contact" },
+    { name: "Home", href: "#home", title: "Go to home section" },
+    {
+      name: "Services",
+      href: "#services",
+      title: "View modular kitchens, almirahs, flooring, WPC panels, sofas & beds, and wall painting",
+    },
+    {
+      name: "Expertise",
+      href: "#expertise",
+      title: "View materials, joinery, and quality standards",
+    },
+    {
+      name: "Testimonials",
+      href: "#testimonials",
+      title: "Read Delhi NCR homeowner reviews",
+    },
+    {
+      name: "About",
+      href: "#about",
+      title: "Learn about our 10+ years of experience and 100+ team",
+    },
+    {
+      name: "Contact",
+      href: "#contact",
+      title: "Contact us for a free site visit and quote",
+    },
   ];
 
   const handleSmoothScroll = (e, href) => {
@@ -54,49 +72,60 @@ const Header = () => {
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
+        aria-label="Primary Header Navigation"
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b ${
           isScrolled
-            ? "bg-white/98 backdrop-blur-xl shadow-lg py-3"
-            : "bg-white/80 backdrop-blur-md py-4"
+            ? "bg-[#F7F5F0]/95 backdrop-blur-md border-[#DDD7CA] py-3"
+            : "bg-[#F7F5F0]/85 backdrop-blur-sm border-[#E6E1D6] py-4"
         }`}
       >
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-10">
           <div className="flex items-center justify-between">
             {/* Logo */}
             <Link
               href="#home"
+              title="Sophisticated Decor — Delhi NCR Home Interiors & Modular Kitchens"
               onClick={(e) => handleSmoothScroll(e, "#home")}
-              className="group"
+              className="group shrink-0"
             >
-              <Logo className="group-hover:opacity-90 transition-opacity duration-300" size="default" />
+              <Logo
+                className="group-hover:opacity-90 transition-opacity duration-200"
+                size="default"
+              />
             </Link>
 
             {/* Desktop Navigation Links */}
-            <nav className="hidden lg:flex items-center space-x-1">
-              {navLinks.map((link, index) => (
+            <nav
+              aria-label="Main navigation"
+              className="hidden lg:flex items-center space-x-1"
+            >
+              {navLinks.map((link) => (
                 <a
                   key={link.name}
                   href={link.href}
+                  title={link.title}
                   onClick={(e) => handleSmoothScroll(e, link.href)}
-                  className="relative px-4 py-2 text-gray-700 hover:text-darkGreen transition-all duration-300 font-medium text-sm group"
+                  className="px-3.5 py-2 text-[#2B3A31] hover:text-[#142019] transition-colors font-medium text-sm rounded-md hover:bg-[#EAE5DA]/70"
                 >
-                  <span className="relative z-10">{link.name}</span>
-                  <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-darkGreen group-hover:w-full transition-all duration-300"></span>
+                  {link.name}
                 </a>
               ))}
             </nav>
 
-            {/* Desktop CTA Button */}
-            <div className="hidden lg:flex items-center gap-4">
+            {/* Desktop Call CTA */}
+            <div className="hidden lg:flex items-center">
               <a
-                href="tel:+918791551332"
-                className="flex items-center gap-2 bg-gradient-to-r from-darkGreen to-darkGreen-dark text-white px-6 py-3 rounded-xl hover:shadow-xl transition-all duration-300 font-semibold text-sm transform hover:scale-105"
+                href="tel:+919027418414"
+                title="Call +91 90274 18414 for interior and carpentry enquiries in Delhi NCR"
+                aria-label="Call +91 90274 18414"
+                className="inline-flex items-center gap-2 bg-[#18251E] hover:bg-[#273B30] text-[#F7F5F0] px-5 py-2.5 rounded-md transition-colors font-medium text-sm"
               >
                 <svg
-                  className="w-5 h-5"
+                  className="w-4 h-4"
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24"
+                  aria-hidden="true"
                 >
                   <path
                     strokeLinecap="round"
@@ -111,66 +140,71 @@ const Header = () => {
 
             {/* Mobile Menu Button */}
             <button
+              type="button"
               onClick={toggleMobileMenu}
-              className="lg:hidden relative w-10 h-10 flex items-center justify-center text-darkBlue hover:text-darkGreen transition-colors duration-300"
+              title={isMobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+              className="lg:hidden relative w-10 h-10 flex items-center justify-center text-[#142019] hover:bg-[#EAE5DA] rounded-md transition-colors cursor-pointer"
               aria-label="Toggle menu"
+              aria-expanded={isMobileMenuOpen}
             >
               <span className="sr-only">Toggle menu</span>
-              <div className="absolute w-6 h-6 flex flex-col justify-center items-center">
+              <div className="w-5 h-5 flex flex-col justify-center items-center gap-1.5">
                 <span
-                  className={`block h-0.5 w-6 bg-current transform transition-all duration-300 ${
-                    isMobileMenuOpen ? "rotate-45 translate-y-0" : "-translate-y-1.5"
+                  className={`block h-0.5 w-5 bg-current transform transition-transform duration-300 ${
+                    isMobileMenuOpen ? "rotate-45 translate-y-2" : ""
                   }`}
-                ></span>
+                />
                 <span
-                  className={`block h-0.5 w-6 bg-current transition-all duration-300 ${
+                  className={`block h-0.5 w-5 bg-current transition-opacity duration-200 ${
                     isMobileMenuOpen ? "opacity-0" : "opacity-100"
                   }`}
-                ></span>
+                />
                 <span
-                  className={`block h-0.5 w-6 bg-current transform transition-all duration-300 ${
-                    isMobileMenuOpen ? "-rotate-45 translate-y-0" : "translate-y-1.5"
+                  className={`block h-0.5 w-5 bg-current transform transition-transform duration-300 ${
+                    isMobileMenuOpen ? "-rotate-45 -translate-y-2" : ""
                   }`}
-                ></span>
+                />
               </div>
             </button>
           </div>
         </div>
       </header>
 
-      {/* Mobile Menu Overlay */}
+      {/* Mobile Menu Drawer */}
       <div
-        className={`fixed inset-0 z-40 lg:hidden transition-all duration-500 ${
+        className={`fixed inset-0 z-40 lg:hidden transition-opacity duration-300 ${
           isMobileMenuOpen
-            ? "opacity-100 visible"
-            : "opacity-0 invisible"
+            ? "opacity-100 visible pointer-events-auto"
+            : "opacity-0 invisible pointer-events-none"
         }`}
       >
-        {/* Backdrop */}
         <div
-          className="absolute inset-0 bg-black/60 backdrop-blur-sm"
+          className="absolute inset-0 bg-[#142019]/55 backdrop-blur-[2px]"
           onClick={toggleMobileMenu}
-        ></div>
+        />
 
-        {/* Mobile Menu Panel */}
-        <div
-          className={`absolute top-0 right-0 h-full w-80 max-w-[85vw] bg-white shadow-2xl transform transition-transform duration-500 ${
+        <aside
+          aria-label="Mobile Navigation"
+          className={`absolute top-0 right-0 h-full w-80 max-w-[85vw] bg-[#F7F5F0] text-[#18251E] border-l border-[#DDD7CA] shadow-2xl transform transition-transform duration-300 ${
             isMobileMenuOpen ? "translate-x-0" : "translate-x-full"
           }`}
         >
           <div className="flex flex-col h-full">
-            {/* Mobile Menu Header */}
-            <div className="flex items-center justify-between p-6 border-b border-gray-200">
+            <div className="flex items-center justify-between p-5 border-b border-[#DDD7CA]">
               <Logo size="small" />
               <button
+                type="button"
                 onClick={toggleMobileMenu}
-                className="w-10 h-10 flex items-center justify-center text-gray-700 hover:text-darkGreen transition-colors"
+                title="Close mobile menu"
+                aria-label="Close mobile menu"
+                className="w-9 h-9 flex items-center justify-center text-[#2B3A31] hover:bg-[#EAE5DA] rounded-md transition-colors cursor-pointer"
               >
                 <svg
-                  className="w-6 h-6"
+                  className="w-5 h-5"
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24"
+                  aria-hidden="true"
                 >
                   <path
                     strokeLinecap="round"
@@ -182,18 +216,15 @@ const Header = () => {
               </button>
             </div>
 
-            {/* Mobile Navigation Links */}
-            <nav className="flex-1 overflow-y-auto py-6">
-              <div className="space-y-2 px-4">
-                {navLinks.map((link, index) => (
+            <nav className="flex-1 overflow-y-auto py-5 px-4">
+              <div className="space-y-1">
+                {navLinks.map((link) => (
                   <a
                     key={link.name}
                     href={link.href}
+                    title={link.title}
                     onClick={(e) => handleSmoothScroll(e, link.href)}
-                    className="block px-4 py-3 text-gray-700 hover:text-darkGreen hover:bg-mint rounded-lg transition-all duration-300 font-medium"
-                    style={{
-                      animationDelay: `${index * 50}ms`,
-                    }}
+                    className="block px-4 py-3 text-[#18251E] hover:bg-[#EAE5DA] rounded-md transition-colors font-medium text-sm"
                   >
                     {link.name}
                   </a>
@@ -201,18 +232,19 @@ const Header = () => {
               </div>
             </nav>
 
-            {/* Mobile CTA */}
-            <div className="p-6 border-t border-gray-200 space-y-4">
+            <div className="p-5 border-t border-[#DDD7CA] space-y-3 bg-white/60">
               <a
-                href="tel:+918791551332"
+                href="tel:+919027418414"
                 onClick={toggleMobileMenu}
-                className="flex items-center justify-center gap-2 bg-gradient-to-r from-darkGreen to-darkGreen-dark text-white px-6 py-4 rounded-xl hover:shadow-xl transition-all duration-300 font-semibold w-full"
+                title="Call +91 90274 18414"
+                className="flex items-center justify-center gap-2 bg-[#18251E] hover:bg-[#273B30] text-[#F7F5F0] px-5 py-3 rounded-md transition-colors font-medium text-sm w-full"
               >
                 <svg
-                  className="w-5 h-5"
+                  className="w-4 h-4"
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24"
+                  aria-hidden="true"
                 >
                   <path
                     strokeLinecap="round"
@@ -221,24 +253,26 @@ const Header = () => {
                     d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"
                   />
                 </svg>
-                <span>Call Now</span>
+                <span>Call +91 90274 18414</span>
               </a>
-              <div className="text-center text-sm text-gray-600">
-                <p className="font-medium mb-1">Noida, Gurugram, Greater Noida & Delhi</p>
+              <div className="text-center text-xs text-[#4B5E52] space-y-1">
+                <p className="font-medium text-[#18251E]">
+                  Noida, Ghaziabad, Gurugram &amp; Delhi
+                </p>
                 <a
-                  href="mailto:info@sophisticatedecor.com"
-                  className="text-darkGreen hover:underline"
+                  href="mailto:sophisticatedecor.site@gmail.com"
+                  title="Email sophisticatedecor.site@gmail.com"
+                  className="text-[#4B5E52] hover:text-[#142019] break-all"
                 >
-                  info@sophisticatedecor.com
+                  sophisticatedecor.site@gmail.com
                 </a>
               </div>
             </div>
           </div>
-        </div>
+        </aside>
       </div>
     </>
   );
 };
 
 export default Header;
-

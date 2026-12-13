@@ -1,54 +1,43 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const stats = [
-  { number: 10, suffix: "+", label: "Interior Projects" },
+  { number: 20, suffix: "+", label: "Interior Projects Undertaken" },
   { number: 500, suffix: "+", label: "Sofas Repaired" },
-  { number: 300, suffix: "+", label: "New Sofas Built" },
-  { number: 4, suffix: "", label: "Cities Served" },
+  { number: 300, suffix: "+", label: "New Sofas Manufactured" },
+  { number: 4, suffix: "", label: "Cities Within NCR" },
 ];
 
 const features = [
   {
-    icon: (
-      <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-      </svg>
-    ),
-    title: "Premium Materials",
-    description: "We use only the finest fabrics, foams, and hardware for lasting quality.",
+    code: "01",
+    title: "NCR-Ready Material Selection",
+    description:
+      "We supply and select materials-including BWP marine ply, 40-density foam, epoxies, and soft-close fittings-best suited to the NCR environment and regular daily use.",
   },
   {
-    icon: (
-      <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
-      </svg>
-    ),
-    title: "Skilled Artisans",
-    description: "Our master craftsmen bring decades of experience to every project.",
+    code: "02",
+    title: "Measured for Exact Fit",
+    description:
+      "Each component-modular kitchens, sliding wardrobes, WPC cladding, and bespoke sofas and beds-is accurately measured to fit your home for a clean, reliable fit.",
   },
   {
-    icon: (
-      <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-      </svg>
-    ),
-    title: "On-Time Delivery",
-    description: "We respect your time and deliver projects as promised, every time.",
+    code: "03",
+    title: "Controlled Delivery & Installation",
+    description:
+      "We organize and control material delivery and installation at your property, along with painting and tiling, to keep progress steady across apartments and buildings.",
   },
   {
-    icon: (
-      <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-      </svg>
-    ),
-    title: "Quality Guarantee",
-    description: "We stand behind our work with comprehensive quality assurance.",
+    code: "04",
+    title: "Pre-Completion Inspection & Approval",
+    description:
+      "Before completion, we inspect key elements at your property-door and drawer slides, bed lifts, tiled surfaces, and painted edges-so everything works before you approve.",
   },
 ];
 
@@ -60,38 +49,38 @@ const Expertise = () => {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      // Animate title
       gsap.fromTo(
         titleRef.current,
-        { y: 50, opacity: 0 },
+        { y: 26, opacity: 0 },
         {
           y: 0,
           opacity: 1,
-          duration: 1,
+          duration: 0.75,
+          ease: "power3.out",
           scrollTrigger: {
             trigger: titleRef.current,
-            start: "top 80%",
+            start: "top 82%",
             toggleActions: "play none none none",
           },
         }
       );
 
-      // Animate stats with counter
       statRefs.current.forEach((stat, index) => {
         if (!stat) return;
         const numberElement = stat.querySelector(".stat-number");
 
         gsap.fromTo(
           stat,
-          { y: 50, opacity: 0 },
+          { y: 20, opacity: 0 },
           {
             y: 0,
             opacity: 1,
-            duration: 0.8,
-            delay: index * 0.1,
+            duration: 0.65,
+            delay: index * 0.08,
+            ease: "power3.out",
             scrollTrigger: {
               trigger: stat,
-              start: "top 85%",
+              start: "top 86%",
               toggleActions: "play none none none",
             },
           }
@@ -102,11 +91,12 @@ const Expertise = () => {
           const obj = { value: 0 };
           gsap.to(obj, {
             value: statData.number,
-            duration: 2,
-            delay: index * 0.1 + 0.3,
+            duration: 1.6,
+            delay: index * 0.08 + 0.2,
+            ease: "power2.out",
             scrollTrigger: {
               trigger: stat,
-              start: "top 85%",
+              start: "top 86%",
               toggleActions: "play none none none",
             },
             onUpdate: () => {
@@ -119,21 +109,21 @@ const Expertise = () => {
         }
       });
 
-      // Animate features
       featureRefs.current.forEach((feature, index) => {
         if (!feature) return;
 
         gsap.fromTo(
           feature,
-          { y: 50, opacity: 0 },
+          { y: 22, opacity: 0 },
           {
             y: 0,
             opacity: 1,
-            duration: 0.8,
-            delay: index * 0.1,
+            duration: 0.7,
+            delay: index * 0.08,
+            ease: "power3.out",
             scrollTrigger: {
               trigger: feature,
-              start: "top 85%",
+              start: "top 86%",
               toggleActions: "play none none none",
             },
           }
@@ -145,48 +135,101 @@ const Expertise = () => {
   }, []);
 
   return (
-    <section ref={sectionRef} id="expertise" className="py-20 bg-white">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div ref={titleRef} className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold text-darkBlue mb-4">
-            Our Expertise
+    <section
+      ref={sectionRef}
+      id="expertise"
+      aria-labelledby="expertise-heading"
+      className="py-20 lg:py-28 bg-[#F7F5F0] text-[#18251E] border-t border-[#DDD7CA]"
+    >
+      <div className="container mx-auto px-4 sm:px-6 lg:px-10">
+        {/* Interior & Woodwork + About Us */}
+        <div
+          ref={titleRef}
+          className="max-w-3xl mx-auto text-center mb-14 lg:mb-16 space-y-4"
+        >
+          <p className="text-xs sm:text-sm font-medium uppercase tracking-[0.14em] text-[#4B5E52]">
+            About Us
+          </p>
+          <h2
+            id="expertise-heading"
+            className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-[#142019] leading-[1.12]"
+          >
+            Interior &amp; Woodwork
           </h2>
-          <p className="text-xl text-gray-700 max-w-2xl mx-auto">
-            Trusted across Noida, Gurugram, Greater Noida & Delhi for exceptional craftsmanship
+          <p className="text-base sm:text-lg font-medium text-[#18251E]">
+            Designed to be used throughout Noida, Ghaziabad, Gurugram, and
+            Delhi-using appropriately selected materials and accurately measured
+            components ensures that our projects last.
+          </p>
+          <p className="text-base text-[#3D4B42] leading-relaxed">
+            Delhi NCR&apos;s apartments and builder floors experience a variety of
+            conditions including hot kitchens, wet weather (monsoons), and
+            limited lift access times. We combine carefully tested materials
+            together with precise on-site measurement to ensure we efficiently
+            deliver quality projects from initial survey through to completion.
           </p>
         </div>
 
-        {/* Stats */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mb-20">
+        {/* Statistics */}
+        <div className="grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-[#DDD7CA] border border-[#DDD7CA] bg-white rounded-lg mb-14 lg:mb-16">
           {stats.map((stat, index) => (
             <div
-              key={index}
+              key={stat.label}
               ref={(el) => (statRefs.current[index] = el)}
-              className="text-center p-6 bg-mint rounded-lg hover:shadow-lg transition-shadow duration-200"
+              className="p-6 lg:p-8 text-center"
             >
-              <div className="text-4xl md:text-5xl font-bold text-darkGreen mb-2">
+              <div className="text-3xl sm:text-4xl lg:text-5xl font-semibold tabular-nums text-[#142019] mb-1.5">
                 <span className="stat-number">{stat.number + stat.suffix}</span>
               </div>
-              <div className="text-gray-700 font-medium">{stat.label}</div>
+              <div className="text-sm text-[#4B5E52] font-medium">
+                {stat.label}
+              </div>
             </div>
           ))}
         </div>
 
-        {/* Features */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-          {features.map((feature, index) => (
-            <div
-              key={index}
-              ref={(el) => (featureRefs.current[index] = el)}
-              className="p-6 bg-white border border-gray-200 rounded-lg hover:shadow-lg transition-all duration-200 hover:-translate-y-1"
-            >
-              <div className="text-darkGreen mb-4">{feature.icon}</div>
-              <h3 className="text-xl font-bold text-darkBlue mb-2">
-                {feature.title}
-              </h3>
-              <p className="text-gray-700">{feature.description}</p>
-            </div>
-          ))}
+        {/* Services Execution & Quality Pillars */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          <div className="lg:col-span-5">
+            <figure className="border border-[#DDD7CA] bg-white rounded-lg overflow-hidden lg:sticky lg:top-24">
+              <div className="relative h-80 sm:h-[460px] lg:h-[520px] w-full">
+                <Image
+                  src="/sofa3.jpg"
+                  alt="Custom interior woodwork, modular joinery, and sofa craftsmanship across Noida, Ghaziabad, Gurugram, and Delhi"
+                  title="Interior woodwork, material selection, and site execution in Delhi NCR"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 40vw"
+                  className="object-cover"
+                />
+              </div>
+              <figcaption className="px-4 py-2.5 text-xs text-[#4B5E52] border-t border-[#ECE7DC] flex items-center justify-between">
+                <span>Survey to Handover</span>
+                <span>Noida &bull; Ghaziabad &bull; Gurugram &bull; Delhi</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <div className="lg:col-span-7 divide-y divide-[#DDD7CA] border-t border-b border-[#DDD7CA]">
+            {features.map((feature, index) => (
+              <div
+                key={feature.code}
+                ref={(el) => (featureRefs.current[index] = el)}
+                className="py-6 flex items-start gap-5"
+              >
+                <span className="text-xs font-semibold tabular-nums text-[#4B5E52] pt-1 shrink-0">
+                  {feature.code}
+                </span>
+                <div className="space-y-1.5">
+                  <h3 className="text-xl font-semibold text-[#142019]">
+                    {feature.title}
+                  </h3>
+                  <p className="text-sm sm:text-base text-[#3D4B42] leading-relaxed">
+                    {feature.description}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>
@@ -194,4 +237,3 @@ const Expertise = () => {
 };
 
 export default Expertise;
-
