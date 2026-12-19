@@ -47,7 +47,7 @@ const guarantees = [
     code: "01",
     title: "Genuine Materials",
     description:
-      "Zero silent substitutions—only authentic 100% BWP marine-grade ply, 40-density foam, stain-free epoxy grout, and branded soft-close hardware.",
+      "Zero silent substitutions-only authentic 100% BWP marine-grade ply, 40-density foam, stain-free epoxy grout, and branded soft-close hardware.",
   },
   {
     code: "02",

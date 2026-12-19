@@ -132,7 +132,7 @@ const Header = () => {
             {/* Logo */}
             <Link
               href="#home"
-              title="Sophisticated Decor — Delhi NCR Home Interiors & Modular Kitchens"
+              title="Sophisticated Decor - Delhi NCR Home Interiors & Modular Kitchens"
               onClick={(e) => handleSmoothScroll(e, "#home")}
               className="group shrink-0"
             >

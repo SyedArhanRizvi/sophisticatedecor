@@ -73,7 +73,7 @@ export const SERVICE_META = {
       },
       {
         q: "Is quartz better than granite for Indian tadka and haldi?",
-        a: "Quartz resists staining well with prompt wiping, while granite tolerates direct hot-pan contact more forgivingly—trivets are still recommended on both.",
+        a: "Quartz resists staining well with prompt wiping, while granite tolerates direct hot-pan contact more forgivingly-trivets are still recommended on both.",
       },
       {
         q: "What usually gets left out of initial modular kitchen quotes?",
@@ -116,7 +116,7 @@ export const SERVICE_META = {
     faqs: [
       {
         q: "Should I pick a sliding or hinged almirah for my bedroom?",
-        a: "Go with hinged if you have 45–60 cm of clear swing space in front of the unit—it costs less and opens the entire interior at once. Choose sliding when bed placement leaves tight walkways, keeping in mind the track uses roughly 3–4 inches of internal depth.",
+        a: "Go with hinged if you have 45–60 cm of clear swing space in front of the unit-it costs less and opens the entire interior at once. Choose sliding when bed placement leaves tight walkways, keeping in mind the track uses roughly 3–4 inches of internal depth.",
       },
       {
         q: "Which board holds up better against damp bedroom walls?",
@@ -128,7 +128,7 @@ export const SERVICE_META = {
       },
       {
         q: "Can I customize shelves and hanging space inside later?",
-        a: "Yes—adjustable shelf pins, modular drawer blocks, and hanging rods can be reconfigured without changing the outer carcass or shutters.",
+        a: "Yes-adjustable shelf pins, modular drawer blocks, and hanging rods can be reconfigured without changing the outer carcass or shutters.",
       },
     ],
   },
@@ -210,7 +210,7 @@ export const SERVICE_META = {
     faqs: [
       {
         q: "Are WPC louvers safe to install on a damp interior wall?",
-        a: "Yes—WPC and PVC panels are waterproof and termite-proof, unlike MDF which swells in moisture. However, active plumbing leaks should still be fixed first so water does not trap behind the cladding.",
+        a: "Yes-WPC and PVC panels are waterproof and termite-proof, unlike MDF which swells in moisture. However, active plumbing leaks should still be fixed first so water does not trap behind the cladding.",
       },
       {
         q: "What is the difference between a TV panel and a TV unit?",
@@ -218,7 +218,7 @@ export const SERVICE_META = {
       },
       {
         q: "Can a heavy 65-inch or 75-inch TV be mounted safely on fluted WPC panels?",
-        a: "Yes, as long as the wall-mount bracket anchors straight through the panel into the solid brick or RCC wall behind it using structural fasteners—never into hollow cladding alone.",
+        a: "Yes, as long as the wall-mount bracket anchors straight through the panel into the solid brick or RCC wall behind it using structural fasteners-never into hollow cladding alone.",
       },
       {
         q: "How long does a full-wall TV unit installation take?",
@@ -257,7 +257,7 @@ export const SERVICE_META = {
     faqs: [
       {
         q: "When is sofa reupholstery smarter than buying a new one?",
-        a: "If your existing sofa has a solid hardwood frame with no wobble or termite damage, replacing flat foam and fabric usually saves significantly over a new comparable build—while letting you upgrade to stain-resistant upholstery.",
+        a: "If your existing sofa has a solid hardwood frame with no wobble or termite damage, replacing flat foam and fabric usually saves significantly over a new comparable build-while letting you upgrade to stain-resistant upholstery.",
       },
       {
         q: "How much fabric does a typical 3-seater sofa need?",
@@ -269,7 +269,7 @@ export const SERVICE_META = {
       },
       {
         q: "Are mattresses included in hydraulic storage bed quotes?",
-        a: "No—mattresses are priced separately so you can match orthopedic, spring, or memory-foam comfort independently, though we do confirm exact mattress thickness to calibrate headboard height and lift struts.",
+        a: "No-mattresses are priced separately so you can match orthopedic, spring, or memory-foam comfort independently, though we do confirm exact mattress thickness to calibrate headboard height and lift struts.",
       },
     ],
   },
@@ -316,7 +316,7 @@ export const SERVICE_META = {
       },
       {
         q: "Can wall textures cover active bathroom or exterior seepage?",
-        a: "No—textures and damp-seal primers resist minor humidity, but active plumbing leaks or exterior wall cracks must be repaired first so moisture does not blister the new finish from behind.",
+        a: "No-textures and damp-seal primers resist minor humidity, but active plumbing leaks or exterior wall cracks must be repaired first so moisture does not blister the new finish from behind.",
       },
     ],
   },

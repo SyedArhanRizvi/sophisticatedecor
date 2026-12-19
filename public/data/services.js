@@ -12,7 +12,7 @@ const data = [
     serviceFocusedContent: {
       heading: "What Goes Into a Durable Indian Kitchen Build",
       intro:
-        "Tadka oil, turmeric, pressure cookers, and monsoon humidity stress cabinets faster than showroom finishes suggest. Our cabinetry is planned around real workflow zones—prep, wash, cook, and tall pantry storage—before shutter aesthetics are locked.",
+        "Tadka oil, turmeric, pressure cookers, and monsoon humidity stress cabinets faster than showroom finishes suggest. Our cabinetry is planned around real workflow zones-prep, wash, cook, and tall pantry storage-before shutter aesthetics are locked.",
       layouts: [
         "L-shaped and parallel (galley) layouts for 2BHK and 3BHK flats",
         "U-shaped and peninsula setups for builder floors with open dining",
@@ -33,7 +33,7 @@ const data = [
         },
       ],
       budgetContext:
-        "Typical NCR cabinetry estimates vary sharply by run length, hardware brand, and countertop thickness—always compare itemized BOQs (carcass, shutters, channels, ducting, GST) rather than flat per-sq-ft teasers.",
+        "Typical NCR cabinetry estimates vary sharply by run length, hardware brand, and countertop thickness-always compare itemized BOQs (carcass, shutters, channels, ducting, GST) rather than flat per-sq-ft teasers.",
       relatedServices: [
         {
           label: "Floor-to-ceiling wardrobes & utility storage",
@@ -94,7 +94,7 @@ const data = [
         },
         {
           q: "Is quartz better than granite for Indian tadka and haldi?",
-          a: "Quartz resists staining well with prompt wiping, while granite tolerates direct hot-pan contact more forgivingly—trivets are still recommended on both.",
+          a: "Quartz resists staining well with prompt wiping, while granite tolerates direct hot-pan contact more forgivingly-trivets are still recommended on both.",
         },
         {
           q: "What usually gets left out of initial modular kitchen quotes?",
@@ -141,7 +141,7 @@ const data = [
         },
       ],
       budgetContext:
-        "In 2026 NCR market quotes, front-elevation rates (width × height) vary widely—hinged laminate builds sit lower, while top-hung sliding systems typically add 20–30% for tracks and dampers. Always check whether lofts, internal drawers, mirrors, and GST are billed separately.",
+        "In 2026 NCR market quotes, front-elevation rates (width × height) vary widely-hinged laminate builds sit lower, while top-hung sliding systems typically add 20–30% for tracks and dampers. Always check whether lofts, internal drawers, mirrors, and GST are billed separately.",
       relatedServices: [
         {
           label: "Custom hydraulic storage beds & sofas",
@@ -160,7 +160,7 @@ const data = [
     whoWeAre: {
       heading: "Workshop-Cut Precision, Installed by Our Own Team",
       summary:
-        "Our 100+ in-house carpenters and finishers handle board cutting, edge sealing, and site leveling directly—keeping alignment tight and handover schedules predictable with zero middlemen.",
+        "Our 100+ in-house carpenters and finishers handle board cutting, edge sealing, and site leveling directly-keeping alignment tight and handover schedules predictable with zero middlemen.",
       regionalCoverage: [
         "Gurugram (compact high-rise bedrooms suited for top-hung sliding systems)",
         "Noida & Greater Noida (full-height lofts planned around society service-lift windows)",
@@ -189,7 +189,7 @@ const data = [
         {
           title: "Written Guarantee & Aftercare",
           detail:
-            "Covers joints, soft-close channels, and door re-alignment—reach our team directly on +91 87915 51332.",
+            "Covers joints, soft-close channels, and door re-alignment-reach our team directly on +91 87915 51332.",
         },
       ],
     },
@@ -198,7 +198,7 @@ const data = [
       items: [
         {
           q: "Should I pick a sliding or hinged almirah for my bedroom?",
-          a: "Go with hinged if you have 45–60 cm of clear swing space in front of the unit—it costs less and opens the entire interior at once. Choose sliding when bed placement leaves tight walkways, keeping in mind the track uses roughly 3–4 inches of internal depth.",
+          a: "Go with hinged if you have 45–60 cm of clear swing space in front of the unit-it costs less and opens the entire interior at once. Choose sliding when bed placement leaves tight walkways, keeping in mind the track uses roughly 3–4 inches of internal depth.",
         },
         {
           q: "Which board holds up better against damp bedroom walls?",
@@ -210,7 +210,7 @@ const data = [
         },
         {
           q: "Can I customize shelves and hanging space inside later?",
-          a: "Yes—adjustable shelf pins, modular drawer blocks, and hanging rods can be reconfigured without changing the outer carcass or shutters.",
+          a: "Yes-adjustable shelf pins, modular drawer blocks, and hanging rods can be reconfigured without changing the outer carcass or shutters.",
         },
       ],
     },
@@ -268,7 +268,7 @@ const data = [
     whoWeAre: {
       heading: "Specialist Tilers Inside Our 100+ In-House Crew",
       summary:
-        "Because our tile masons work directly alongside our carpenters and painters, floor finishes, door-bottom clearances, and wardrobe base levels are coordinated cleanly on one schedule—without finger-pointing between separate contractors.",
+        "Because our tile masons work directly alongside our carpenters and painters, floor finishes, door-bottom clearances, and wardrobe base levels are coordinated cleanly on one schedule-without finger-pointing between separate contractors.",
       regionalCoverage: [
         "Noida & Greater Noida (high-rise balcony drainage slopes and tile-on-tile renovations)",
         "Ghaziabad (large-format hall conversions and epoxy regrouting on builder floors)",
@@ -297,7 +297,7 @@ const data = [
         {
           title: "Clear Wastage & Scope Sheet",
           detail:
-            "Upfront tile-box count (including 8–10% cutting buffer), dismantling charges, and written workmanship coverage—call +91 87915 51332 for a site check.",
+            "Upfront tile-box count (including 8–10% cutting buffer), dismantling charges, and written workmanship coverage-call +91 87915 51332 for a site check.",
         },
       ],
     },
@@ -327,7 +327,7 @@ const data = [
     slug: "/wpc-wall-panels-tv-unit",
     heroSection: {
       title: "Termite-Proof WPC Wall Panels & Custom TV Units",
-      para: "Moisture-resistant fluted louvers, charcoal panels, and floating media consoles with concealed cabling and warm 3000K profile lighting—built for homes across Noida, Ghaziabad, Gurugram, and Delhi.",
+      para: "Moisture-resistant fluted louvers, charcoal panels, and floating media consoles with concealed cabling and warm 3000K profile lighting-built for homes across Noida, Ghaziabad, Gurugram, and Delhi.",
       imageSrc: "/services/wall-paneling.jpg",
       imageAlt:
         "Modern living room TV unit wall clad in termite-proof WPC fluted louvers, charcoal panels, and recessed 3000K LED profile lights",
@@ -336,7 +336,7 @@ const data = [
     serviceFocusedContent: {
       heading: "Feature Walls Built to Resist Dampness, Termites & Clutter",
       intro:
-        "Repainting living room walls every two years rarely hides hairline plaster cracks or creeping monsoon dampness. WPC (wood-polymer composite) louvers and fluted panels lock directly over prepared walls—adding architectural depth while hiding power cords, set-top boxes, and router cabling neatly behind the TV console.",
+        "Repainting living room walls every two years rarely hides hairline plaster cracks or creeping monsoon dampness. WPC (wood-polymer composite) louvers and fluted panels lock directly over prepared walls-adding architectural depth while hiding power cords, set-top boxes, and router cabling neatly behind the TV console.",
       layouts: [
         "Full-wall fluted WPC TV backdrops paired with floating drawer consoles and hidden cable raceways",
         "Master bedroom headboard accent walls combining vertical louvers, charcoal trims, and warm side sconces",
@@ -405,7 +405,7 @@ const data = [
         {
           title: "Written Scope & Direct Support",
           detail:
-            "Exact panel count, thickness, wastage buffer, and lighting specs documented upfront—call +91 87915 51332 for a free site measurement.",
+            "Exact panel count, thickness, wastage buffer, and lighting specs documented upfront-call +91 87915 51332 for a free site measurement.",
         },
       ],
     },
@@ -414,7 +414,7 @@ const data = [
       items: [
         {
           q: "Are WPC louvers safe to install on a damp interior wall?",
-          a: "Yes—WPC and PVC panels are waterproof and termite-proof, unlike MDF which swells in moisture. However, active plumbing leaks should still be fixed first so water does not trap behind the cladding.",
+          a: "Yes-WPC and PVC panels are waterproof and termite-proof, unlike MDF which swells in moisture. However, active plumbing leaks should still be fixed first so water does not trap behind the cladding.",
         },
         {
           q: "What is the difference between a TV panel and a TV unit?",
@@ -422,7 +422,7 @@ const data = [
         },
         {
           q: "Can a heavy 65-inch or 75-inch TV be mounted safely on fluted WPC panels?",
-          a: "Yes, as long as the wall-mount bracket anchors straight through the panel into the solid brick or RCC wall behind it using structural fasteners—never into hollow cladding alone.",
+          a: "Yes, as long as the wall-mount bracket anchors straight through the panel into the solid brick or RCC wall behind it using structural fasteners-never into hollow cladding alone.",
         },
         {
           q: "How long does a full-wall TV unit installation take?",
@@ -435,7 +435,7 @@ const data = [
     slug: "/custom-sofas-and-beds",
     heroSection: {
       title: "Made-to-Measure Sofas, Hydraulic Storage Beds & Sofa Restoration",
-      para: "Seasoned hardwood frames, non-sagging 40-density foam, and heavy-duty lift systems built to exact room dimensions—delivered across Noida, Ghaziabad, Gurugram, and Delhi.",
+      para: "Seasoned hardwood frames, non-sagging 40-density foam, and heavy-duty lift systems built to exact room dimensions-delivered across Noida, Ghaziabad, Gurugram, and Delhi.",
       imageSrc: "/services/sofa-sophisticate.jpg",
       imageAlt:
         "Custom L-shaped fabric sofa built on a seasoned solid wood frame with high-resilience cushions in a living room",
@@ -448,7 +448,7 @@ const data = [
       layouts: [
         "L-shaped sectionals, chaise loungers, and 3+2 sets tailored to living-room walkways and balcony doors",
         "Queen (60×78 in) and King (72×78 in) hydraulic storage beds that hold 8–12 quilts plus suitcases",
-        "Complete sofa refurbishment—frame reinforcement, webbing/spring repair, fresh foam, and reupholstery",
+        "Complete sofa refurbishment-frame reinforcement, webbing/spring repair, fresh foam, and reupholstery",
       ],
       materialOptions: [
         {
@@ -513,7 +513,7 @@ const data = [
         {
           title: "Written Spec Sheet & Aftercare",
           detail:
-            "Exact dimensions, wood species, foam density, and fabric meterage documented upfront—call +91 87915 51332 for a home inspection.",
+            "Exact dimensions, wood species, foam density, and fabric meterage documented upfront-call +91 87915 51332 for a home inspection.",
         },
       ],
     },
@@ -522,7 +522,7 @@ const data = [
       items: [
         {
           q: "When is sofa reupholstery smarter than buying a new one?",
-          a: "If your existing sofa has a solid hardwood frame with no wobble or termite damage, replacing flat foam and fabric usually saves significantly over a new comparable build—while letting you upgrade to stain-resistant upholstery.",
+          a: "If your existing sofa has a solid hardwood frame with no wobble or termite damage, replacing flat foam and fabric usually saves significantly over a new comparable build-while letting you upgrade to stain-resistant upholstery.",
         },
         {
           q: "How much fabric does a typical 3-seater sofa need?",
@@ -534,7 +534,7 @@ const data = [
         },
         {
           q: "Are mattresses included in hydraulic storage bed quotes?",
-          a: "No—mattresses are priced separately so you can match orthopedic, spring, or memory-foam comfort independently, though we do confirm exact mattress thickness to calibrate headboard height and lift struts.",
+          a: "No-mattresses are priced separately so you can match orthopedic, spring, or memory-foam comfort independently, though we do confirm exact mattress thickness to calibrate headboard height and lift struts.",
         },
       ],
     },
@@ -543,7 +543,7 @@ const data = [
     slug: "/interior-wall-painting-textures",
     heroSection: {
       title: "Interior Wall Painting, Damp-Seal Putty & Designer Textures",
-      para: "Dust-free repaints, washable luxury emulsions, and hand-troweled limewash or stucco feature walls—prepped with proper primer and two-coat putty across Noida, Ghaziabad, Gurugram, and Delhi.",
+      para: "Dust-free repaints, washable luxury emulsions, and hand-troweled limewash or stucco feature walls-prepped with proper primer and two-coat putty across Noida, Ghaziabad, Gurugram, and Delhi.",
       imageSrc: "/services/wall-texture.jpg",
       imageAlt:
         "Smooth washable matte interior wall paint and subtle designer texture finish in a bright living room",
@@ -552,7 +552,7 @@ const data = [
     serviceFocusedContent: {
       heading: "Surface Prep That Keeps Paint From Peeling After One Monsoon",
       intro:
-        "Expensive emulsions bubble and flake fast when damp patches are painted over or putty coats are thinned out. We follow a disciplined sequence—scraping loose plaster, sealing moisture, leveling with acrylic putty, priming evenly, and applying two full-bodied topcoats—while keeping floors and furniture fully masked.",
+        "Expensive emulsions bubble and flake fast when damp patches are painted over or putty coats are thinned out. We follow a disciplined sequence-scraping loose plaster, sealing moisture, leveling with acrylic putty, priming evenly, and applying two full-bodied topcoats-while keeping floors and furniture fully masked.",
       layouts: [
         "Full-home interior repaints (same-color refresh or full color-change with primer and two topcoats)",
         "Fresh plaster finishes using damp-seal primer, two-coat acrylic wall putty, and washable luxury emulsions",
@@ -590,7 +590,7 @@ const data = [
       ],
     },
     whoWeAre: {
-      heading: "In-House Painters & Texture Specialists—Zero Outsourcing",
+      heading: "In-House Painters & Texture Specialists-Zero Outsourcing",
       summary:
         "Our painters work directly within our 100+ person interior crew, coordinating sanding and final coat schedules cleanly after carpentry, tiling, and electrical cutouts finish so fresh edges stay sharp with no last-minute touch-up chaos.",
       regionalCoverage: [
@@ -606,7 +606,7 @@ const data = [
         {
           title: "Paintable Area Measured Room by Room",
           detail:
-            "Every quote lists exact walls and ceilings minus door and window openings—never misleading carpet-area teasers.",
+            "Every quote lists exact walls and ceilings minus door and window openings-never misleading carpet-area teasers.",
         },
         {
           title: "No Skipped Primer or Over-Dilution",
@@ -621,7 +621,7 @@ const data = [
         {
           title: "Written Scope & Direct Aftercare",
           detail:
-            "Brand, finish grade, putty coat count, and extra-color charges are documented upfront—call +91 87915 51332 for a free site check.",
+            "Brand, finish grade, putty coat count, and extra-color charges are documented upfront-call +91 87915 51332 for a free site check.",
         },
       ],
     },
@@ -642,7 +642,7 @@ const data = [
         },
         {
           q: "Can wall textures cover active bathroom or exterior seepage?",
-          a: "No—textures and damp-seal primers resist minor humidity, but active plumbing leaks or exterior wall cracks must be repaired first so moisture does not blister the new finish from behind.",
+          a: "No-textures and damp-seal primers resist minor humidity, but active plumbing leaks or exterior wall cracks must be repaired first so moisture does not blister the new finish from behind.",
         },
       ],
     },

@@ -15,7 +15,7 @@ const services = [
     title: "BWP Marine-Grade Modular Kitchens in Delhi NCR Built for Indian Cooking",
     hook: "Stop worrying about swollen sink cabinets and bowing shutters after just two monsoons.",
     description:
-      "Our in-house carpenters design, fabricate, and install custom modular kitchens across Noida, Ghaziabad, Gurugram, and Delhi—with zero middlemen. Every cabinet, overhead unit, and chimney duct is precision-cut to the millimeter using 100% BWP marine-grade plywood, dual-action soft-close hardware, and non-staining quartz countertops built for heavy daily cooking.",
+      "Our in-house carpenters design, fabricate, and install custom modular kitchens across Noida, Ghaziabad, Gurugram, and Delhi-with zero middlemen. Every cabinet, overhead unit, and chimney duct is precision-cut to the millimeter using 100% BWP marine-grade plywood, dual-action soft-close hardware, and non-staining quartz countertops built for heavy daily cooking.",
     specs: ["100% BWP Marine Grade", "Dual-Action Soft Close", "Non-Staining Quartz"],
     image: "/services/modular-kitchen.jpg",
     imageAlt:
@@ -81,7 +81,7 @@ const services = [
     id: "05",
     category: "Sofas & Beds",
     title: "Custom L-Shaped Sofas, Hydraulic Storage Beds & Sofa Restoration in NCR",
-    hook: "Mass-produced furniture rarely fits apartment layouts—or survives a decade of real family use.",
+    hook: "Mass-produced furniture rarely fits apartment layouts-or survives a decade of real family use.",
     description:
       "Built at our dedicated workshop using aged solid timber frames and high-resilience 40-density foam, our custom L-shaped sofas, loungers, and king-size hydraulic storage beds are tailored to your exact room dimensions. Alongside new builds, our craftsmen restore old sofas to like-new condition with water-repellent upholstery fabrics and doorstep delivery across Delhi NCR.",
     specs: ["Aged Solid Timber", "40-Density Foam", "Hydraulic Storage Beds"],

@@ -31,8 +31,8 @@ const Logo = ({ className = "", size = "default", variant = "light" }) => {
       <div className={`relative flex items-center ${currentSize.wrapper}`}>
         <Image
           src={LOGO_SRC}
-          alt="Sophisticate Decor — Turnkey Home Interiors logo"
-          title="Sophisticate Decor — Turnkey Home Interiors in Delhi NCR"
+          alt="Sophisticate Decor - Turnkey Home Interiors logo"
+          title="Sophisticate Decor - Turnkey Home Interiors in Delhi NCR"
           width={currentSize.width}
           height={currentSize.height}
           priority={size === "default"}
