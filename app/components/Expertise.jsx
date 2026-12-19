@@ -194,7 +194,7 @@ const Expertise = () => {
             <figure className="border border-[#DDD7CA] bg-white rounded-lg overflow-hidden lg:sticky lg:top-24">
               <div className="relative h-80 sm:h-[460px] lg:h-[520px] w-full">
                 <Image
-                  src="/sofa3.jpg"
+                  src="/services/about.png"
                   alt="Custom interior woodwork, modular joinery, and sofa craftsmanship across Noida, Ghaziabad, Gurugram, and Delhi"
                   title="Interior woodwork, material selection, and site execution in Delhi NCR"
                   fill
@@ -202,10 +202,6 @@ const Expertise = () => {
                   className="object-cover"
                 />
               </div>
-              <figcaption className="px-4 py-2.5 text-xs text-[#4B5E52] border-t border-[#ECE7DC] flex items-center justify-between">
-                <span>Survey to Handover</span>
-                <span>Noida &bull; Ghaziabad &bull; Gurugram &bull; Delhi</span>
-              </figcaption>
             </figure>
           </div>
 

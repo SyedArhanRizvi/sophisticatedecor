@@ -4,9 +4,55 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import Logo from "./Logo";
 
+const serviceLinks = [
+  {
+    id: "01",
+    name: "Modular Kitchens",
+    slug: "/modular-kitchen",
+    title:
+      "Request a free BWP modular kitchen cost quote in Noida, Ghaziabad, Gurugram, and Delhi",
+  },
+  {
+    id: "02",
+    name: "Almirahs & Wardrobes",
+    slug: "/modular-wardrobes-almirahs",
+    title:
+      "Get pricing for floor-to-ceiling sliding wardrobes and almirahs in Delhi NCR",
+  },
+  {
+    id: "03",
+    name: "Flooring & Vitrified Tiles",
+    slug: "/vitrified-tile-flooring",
+    title:
+      "Request a quote for laser-leveled GVT/PGVT vitrified tile flooring in Delhi NCR",
+  },
+  {
+    id: "04",
+    name: "Wall Panels & TV Walls",
+    slug: "/wpc-wall-panels-tv-unit",
+    title:
+      "Explore termite-proof WPC fluted wall panels and TV unit pricing in Delhi NCR",
+  },
+  {
+    id: "05",
+    name: "Sofas & Beds",
+    slug: "/custom-sofas-and-beds",
+    title:
+      "Get a quote for custom L-shaped sofas, hydraulic storage beds, or sofa restoration in Delhi NCR",
+  },
+  {
+    id: "06",
+    name: "Wall Painting & Textures",
+    slug: "/interior-wall-painting-textures",
+    title:
+      "Request a damp-seal interior wall painting, putty, and texture finish quote in Delhi NCR",
+  },
+];
+
 const Header = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isMobileServicesOpen, setIsMobileServicesOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -32,7 +78,9 @@ const Header = () => {
     {
       name: "Services",
       href: "#services",
-      title: "View modular kitchens, almirahs, flooring, WPC panels, sofas & beds, and wall painting",
+      title:
+        "View modular kitchens, almirahs, flooring, WPC panels, sofas & beds, and wall painting",
+      hasDropdown: true,
     },
     {
       name: "Expertise",
@@ -66,7 +114,7 @@ const Header = () => {
   };
 
   const toggleMobileMenu = () => {
-    setIsMobileMenuOpen(!isMobileMenuOpen);
+    setIsMobileMenuOpen((prev) => !prev);
   };
 
   return (
@@ -99,17 +147,63 @@ const Header = () => {
               aria-label="Main navigation"
               className="hidden lg:flex items-center space-x-1"
             >
-              {navLinks.map((link) => (
-                <a
-                  key={link.name}
-                  href={link.href}
-                  title={link.title}
-                  onClick={(e) => handleSmoothScroll(e, link.href)}
-                  className="px-3.5 py-2 text-[#2B3A31] hover:text-[#142019] transition-colors font-medium text-sm rounded-md hover:bg-[#EAE5DA]/70"
-                >
-                  {link.name}
-                </a>
-              ))}
+              {navLinks.map((link) =>
+                link.hasDropdown ? (
+                  <div key={link.name} className="relative group">
+                    <a
+                      href={link.href}
+                      title={link.title}
+                      onClick={(e) => handleSmoothScroll(e, link.href)}
+                      className="inline-flex items-center gap-1 px-3.5 py-2 text-[#2B3A31] hover:text-[#142019] transition-colors font-medium text-sm rounded-md hover:bg-[#EAE5DA]/70"
+                    >
+                      <span>{link.name}</span>
+                      <svg
+                        className="w-3.5 h-3.5 transition-transform duration-200 group-hover:rotate-180"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth={2}
+                          d="M19 9l-7 7-7-7"
+                        />
+                      </svg>
+                    </a>
+
+                    {/* Hover Dropdown */}
+                    <div className="absolute left-0 top-full pt-2 w-64 opacity-0 invisible translate-y-1 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 transition-all duration-200 z-50">
+                      <div className="bg-[#F7F5F0] border border-[#DDD7CA] rounded-lg shadow-xl py-2">
+                        {serviceLinks.map((service) => (
+                          <Link
+                            key={service.id}
+                            href={service.slug}
+                            title={service.title}
+                            className="flex items-center justify-between px-4 py-2.5 text-sm text-[#2B3A31] hover:text-[#142019] hover:bg-[#EAE5DA]/80 transition-colors"
+                          >
+                            <span className="font-medium">{service.name}</span>
+                            <span className="text-[11px] text-[#6B7A70] font-mono">
+                              {service.id}
+                            </span>
+                          </Link>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                ) : (
+                  <a
+                    key={link.name}
+                    href={link.href}
+                    title={link.title}
+                    onClick={(e) => handleSmoothScroll(e, link.href)}
+                    className="px-3.5 py-2 text-[#2B3A31] hover:text-[#142019] transition-colors font-medium text-sm rounded-md hover:bg-[#EAE5DA]/70"
+                  >
+                    {link.name}
+                  </a>
+                )
+              )}
             </nav>
 
             {/* Desktop Call CTA */}
@@ -142,7 +236,11 @@ const Header = () => {
             <button
               type="button"
               onClick={toggleMobileMenu}
-              title={isMobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+              title={
+                isMobileMenuOpen
+                  ? "Close navigation menu"
+                  : "Open navigation menu"
+              }
               className="lg:hidden relative w-10 h-10 flex items-center justify-center text-[#142019] hover:bg-[#EAE5DA] rounded-md transition-colors cursor-pointer"
               aria-label="Toggle menu"
               aria-expanded={isMobileMenuOpen}
@@ -218,17 +316,68 @@ const Header = () => {
 
             <nav className="flex-1 overflow-y-auto py-5 px-4">
               <div className="space-y-1">
-                {navLinks.map((link) => (
-                  <a
-                    key={link.name}
-                    href={link.href}
-                    title={link.title}
-                    onClick={(e) => handleSmoothScroll(e, link.href)}
-                    className="block px-4 py-3 text-[#18251E] hover:bg-[#EAE5DA] rounded-md transition-colors font-medium text-sm"
-                  >
-                    {link.name}
-                  </a>
-                ))}
+                {navLinks.map((link) =>
+                  link.hasDropdown ? (
+                    <div key={link.name}>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setIsMobileServicesOpen((prev) => !prev)
+                        }
+                        title={link.title}
+                        aria-expanded={isMobileServicesOpen}
+                        className="w-full flex items-center justify-between px-4 py-3 text-[#18251E] hover:bg-[#EAE5DA] rounded-md transition-colors font-medium text-sm cursor-pointer"
+                      >
+                        <span>{link.name}</span>
+                        <svg
+                          className={`w-4 h-4 transition-transform duration-200 ${
+                            isMobileServicesOpen ? "rotate-180" : ""
+                          }`}
+                          fill="none"
+                          stroke="currentColor"
+                          viewBox="0 0 24 24"
+                          aria-hidden="true"
+                        >
+                          <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            strokeWidth={2}
+                            d="M19 9l-7 7-7-7"
+                          />
+                        </svg>
+                      </button>
+
+                      {isMobileServicesOpen && (
+                        <div className="mt-1 ml-3 pl-3 border-l border-[#DDD7CA] space-y-0.5">
+                          {serviceLinks.map((service) => (
+                            <Link
+                              key={service.id}
+                              href={service.slug}
+                              title={service.title}
+                              onClick={() => setIsMobileMenuOpen(false)}
+                              className="flex items-center justify-between px-3 py-2.5 text-sm text-[#2B3A31] hover:text-[#142019] hover:bg-[#EAE5DA]/80 rounded-md transition-colors"
+                            >
+                              <span>{service.name}</span>
+                              <span className="text-[11px] text-[#6B7A70] font-mono">
+                                {service.id}
+                              </span>
+                            </Link>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  ) : (
+                    <a
+                      key={link.name}
+                      href={link.href}
+                      title={link.title}
+                      onClick={(e) => handleSmoothScroll(e, link.href)}
+                      className="block px-4 py-3 text-[#18251E] hover:bg-[#EAE5DA] rounded-md transition-colors font-medium text-sm"
+                    >
+                      {link.name}
+                    </a>
+                  )
+                )}
               </div>
             </nav>
 

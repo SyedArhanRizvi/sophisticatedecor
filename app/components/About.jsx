@@ -8,8 +8,8 @@ import { usePopup } from "../context/PopupContext";
 gsap.registerPlugin(ScrollTrigger);
 
 const teamMetrics = [
-  { value: "10+ Years", label: "Interior & Carpentry Experience in NCR" },
-  { value: "100+ Team", label: "Carpenters, Painters, Welders & Sofa Craftsmen" },
+  { value: "10+ Years", label: "Turnkey Interior & Carpentry Experience in NCR" },
+  { value: "100+ Team", label: "In-House Carpenters, Tilers, Painters & Craftsmen" },
   { value: "In Site & Off-Site", label: "Dual Execution Workflow" },
   { value: "Written", label: "Material & Workmanship Guarantee" },
 ];
@@ -18,26 +18,26 @@ const workflows = [
   {
     code: "01",
     tag: "At Your Property",
-    title: "In Site",
+    title: "On-Site Installation",
     description:
-      "Ideal for installing modular kitchens, floor-to-ceiling almirahs, vitrified tiles, WPC walls, and urgent on-site sofa re-upholstering at your property or builder floor.",
+      "Built for smooth execution of BWP modular kitchens, floor-to-ceiling almirahs, laser-leveled vitrified tiles, WPC wall panels, and urgent on-site sofa re-upholstering at your flat or builder floor.",
     points: [
-      "Avoid having to move your existing furniture",
-      "Floor, window, and appliance protection during work",
-      "Arranged around society lift access times with daily tidy-up",
+      "No need to shift or store your existing furniture elsewhere",
+      "Full floor, window, and appliance masking during active work",
+      "Planned around RWA and society lift timings with daily cleanup",
     ],
   },
   {
     code: "02",
-    tag: "At Our Workshop",
-    title: "Off-Site",
+    tag: "At Our NCR Workshop",
+    title: "Off-Site Fabrication",
     description:
-      "Ideal for bespoke modular frames, expertly applied edging, metal welding, bespoke sofas and beds, together with complete re-upholstering of sofas.",
+      "Best suited for precision modular carcasses, edge-banding, custom metal welding, new L-shaped sofas, hydraulic storage beds, and complete furniture restoration.",
     points: [
-      "Access to large off-site equipment for highly accurate cutting",
-      "Experienced craftspeople building with quality timber and metal",
-      "Complete disassembly and re-upholstering of sofas using 40-density foam",
-      "Safe collection and doorstep delivery throughout the Delhi NCR region",
+      "Industrial workshop machinery for millimeter-accurate cutting",
+      "Dedicated master craftsmen working with aged timber and metal",
+      "Full sofa rebuilds using high-resilience 40-density foam",
+      "Safe pickup and doorstep delivery across Noida, Ghaziabad, Gurugram & Delhi",
     ],
   },
 ];
@@ -45,21 +45,21 @@ const workflows = [
 const guarantees = [
   {
     code: "01",
-    title: "Real Materials",
+    title: "Genuine Materials",
     description:
-      "We use genuine-and never substitute-BWP-grade ply, 40-density foam, anti-stain epoxy grout, and recognized-brand soft-close mechanisms.",
+      "Zero silent substitutions—only authentic 100% BWP marine-grade ply, 40-density foam, stain-free epoxy grout, and branded soft-close hardware.",
   },
   {
     code: "02",
-    title: "Workmanship",
+    title: "Written Workmanship",
     description:
-      "We offer a written guarantee covering all key areas-including joints, bed-raising systems, drawer slides, and waterproof preparation-so nothing comes loose or droops.",
+      "Every project carries a written guarantee covering structural joints, hydraulic bed lifts, drawer channels, and damp-seal wall preparation.",
   },
   {
     code: "03",
-    title: "Aftercare",
+    title: "Post-Handover Aftercare",
     description:
-      "Following handover, our engineers visit properties across Noida, Ghaziabad, Gurugram, and Delhi to adjust cupboard doors and sliding tracks or handle minor post-move-in needs.",
+      "Our own NCR team visits sites across Noida, Ghaziabad, Gurugram, and Delhi for hinge alignments, sliding track tuning, or minor move-in touch-ups.",
   },
 ];
 
@@ -144,26 +144,26 @@ const About = () => {
           className="max-w-3xl mx-auto text-center mb-12 lg:mb-16 space-y-4"
         >
           <p className="text-xs sm:text-sm font-medium uppercase tracking-[0.14em] text-[#4B5E52]">
-            Who We Are
+            Who We Are &bull; Delhi NCR
           </p>
           <h2
             id="about-heading"
             className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-[#142019] leading-[1.12]"
           >
-            10+ Years Experience Providing Interior Services Including Carpentry &ndash; Delhi NCR
+            10+ Years Building Turnkey Home Interiors &amp; Custom Carpentry in Delhi NCR
           </h2>
           <p className="text-base sm:text-lg font-medium text-[#18251E]">
-            No middlemen &ndash; we have our own team of 100+ carpenters,
-            painters, welders, tilers, and sofa craftsmen.
+            Zero middlemen &mdash; direct execution by our 100+ in-house
+            carpenters, tilers, painters, welders, and sofa craftsmen.
           </p>
           <p className="text-sm sm:text-base text-[#3D4B42] leading-relaxed">
-            Having started as a furniture and fabric business, over the last 10
-            years we have developed into a company able to provide end-to-end
-            services for your interiors. Our team of over 100-including
-            specialist modular carpenters, painters, welders, vitrified tile
-            installers, and sofa and bed craftsmen-manages every aspect of
-            your project, from sawing boards through to post-completion tidying
-            up at your property or builder floor.
+            Started over a decade ago as a custom furniture and upholstery
+            workshop, we have grown into a full-service turnkey interior
+            contractor serving Noida, Ghaziabad, Gurugram, and Delhi. From
+            cutting raw BWP marine plywood in our workshop to final
+            installation, tiling, painting, and site cleanup at your flat or
+            builder floor, our own team controls quality and timelines end to
+            end.
           </p>
         </div>
 
@@ -181,7 +181,7 @@ const About = () => {
           ))}
         </div>
 
-        {/* Service 1 (In Site) & Service 2 (Off-Site) */}
+        {/* On-Site & Off-Site Execution */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 mb-12 lg:mb-16">
           {workflows.map((flow, index) => (
             <article
@@ -192,7 +192,7 @@ const About = () => {
               <div>
                 <div className="flex items-center justify-between gap-2 pb-4 mb-5 border-b border-[#DDD7CA]">
                   <span className="text-xs font-semibold uppercase tracking-[0.12em] text-[#4B5E52]">
-                   {flow.tag}
+                    {flow.tag}
                   </span>
                   <span className="text-xs font-medium text-[#18251E] bg-white px-2.5 py-1 rounded border border-[#D4CEC1]">
                     Delhi NCR
@@ -244,23 +244,20 @@ const About = () => {
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-6 mb-6 border-b border-[#2E4036]">
             <div>
               <p className="text-xs font-medium uppercase tracking-[0.14em] text-[#A9B8AF]">
-                Written Assurance &bull; Delhi NCR
+                Written Assurance &bull; Zero Middlemen
               </p>
               <h3 className="text-2xl sm:text-3xl font-semibold tracking-tight mt-1">
-                Quality &amp; Warranty
+                Quality, Materials &amp; Written Warranty
               </h3>
             </div>
-            <a
-              href="#contact"
-              onClick={(e) => {
-                e.preventDefault();
-                openPopup();
-              }}
-              title="Book a free site visit and consultation with our Delhi NCR team"
-              aria-label="Book a free site visit and consultation with our Delhi NCR team"
-              className="inline-flex items-center justify-center gap-2 bg-[#F7F5F0] hover:bg-white text-[#142019] px-5 py-3 rounded-md text-sm font-medium transition-colors self-start lg:self-auto"
+            <button
+              type="button"
+              onClick={openPopup}
+              title="Book a free site visit and cost quote with our Delhi NCR team"
+              aria-label="Book a free site visit and cost quote with our Delhi NCR team"
+              className="inline-flex items-center justify-center gap-2 bg-[#F7F5F0] hover:bg-white text-[#142019] px-5 py-3 rounded-md text-sm font-medium transition-colors self-start lg:self-auto cursor-pointer"
             >
-              <span>Book a Site Visit</span>
+              <span>Book a Free Site Visit</span>
               <svg
                 className="w-4 h-4"
                 fill="none"
@@ -275,7 +272,7 @@ const About = () => {
                   d="M9 5l7 7-7 7"
                 />
               </svg>
-            </a>
+            </button>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
